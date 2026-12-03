@@ -1,4 +1,4 @@
-const VERSION='1.2.8';
+const VERSION='1.2.9';
 const CACHE='wild-traverse-v'+VERSION;
 const ROUTES=['Scotland_2027_Master_Planner.html','Skye_Trail_2027_Explorer.html','Knoydart_2027_Explorer.html','WHW_2027_Explorer.html','Mountain_Catalogue.html'];
 const ASSETS=['./','./index.html','./manifest.webmanifest','./icon.svg','./segment-analysis.js','./segment-analysis.js?v='+VERSION,...ROUTES.flatMap(p=>['./'+p,'./'+p+'?v='+VERSION])];
