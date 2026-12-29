@@ -212,12 +212,14 @@ function el(tag, text, cls) {
 }
 function showStats() {
   const d = current;
+  const days = d.parts?.length || 1;
   const vals = [
     ["Distância", fmt(d.k) + " km"],
     ["D+", d.up === null ? "—" : "+" + fmt(d.up, 0) + " m"],
     ["D−", d.down === null ? "—" : "−" + fmt(d.down, 0) + " m"],
-    ["Alt. mín.", d.min === null ? "—" : fmt(d.min, 0) + " m"],
-    ["Alt. máx.", d.max === null ? "—" : fmt(d.max, 0) + " m"],
+    ["km/dia", fmt(d.k / days, 1) + " km"],
+    ["D+/dia", d.up === null ? "—" : "+" + fmt(d.up / days, 0) + " m"],
+    ["D−/dia", d.down === null ? "—" : "−" + fmt(d.down / days, 0) + " m"],
   ];
   $("stats").replaceChildren(
     ...vals.map(([k, v]) => {

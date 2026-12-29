@@ -1,8 +1,8 @@
 "use strict";
 (async function expedition(){
   const root = new URL("../",document.currentScript.src);
-  const names=["Skye Trail","Knoydart","West Highland Way","Ring of Steall","Ben Nevis","Bidean nam Bian"];
-  const files=["Skye_Trail_2027_Explorer","Knoydart_2027_Explorer","WHW_2027_Explorer","Scotland_2027_Master_Planner"];
+  const names=["Skye Trail","Knoydart","West Highland Way"];
+  const files=["Skye_Trail_2027_Explorer","Knoydart_2027_Explorer","WHW_2027_Explorer"];
   // Read only the embedded JSON from the existing guides. Never execute guide scripts.
   const pages=await Promise.all(files.map(async f=>{
     const r=await fetch(new URL(f+".html",root));
@@ -13,12 +13,15 @@
     const raw=pages[i].split("const "+key+"=")[1];
     return JSON.parse(raw.slice(0,raw.search(/;\s*const /)));
   }
-  const master=extract(3), extras=[extract(1,"EXTRA"),extract(1,"HORSE")];
-  const groups=[extract(0),extract(1),extract(2),master[3],[...master[4],...master[5]],master[6]];
+  const extras=[extract(1,"EXTRA"),extract(1,"HORSE")];
+  const groups=[extract(0),extract(1),extract(2)];
   pages.length=0;
   const key="wild-traverse-preview-2";
-  const config={pick:[0,0,0,-1,-1,-1],extra:[false,false],start:"2027-05-05",out:1,back:1,rest:0,after:"",via:{"0-1":1,"1-2":1,"0-2":1}};
+  const config={pick:[0,0,0],extra:[false,false],start:"2027-05-05",out:1,back:1,rest:0,after:"",via:{"0-1":1,"1-2":1,"0-2":1}};
   try{Object.assign(config,JSON.parse(localStorage.getItem(key)))}catch{}
+  // Older plans could contain only standalone mountains.
+  config.pick=groups.map((g,i)=>g[config.pick?.[i]] ? Number(config.pick[i]) : -1);
+  if(config.pick.every(i=>i<0)) config.pick.fill(0);
   const add=(parent,tag,text,cls)=>{let item=el(tag,text,cls);parent.append(item);return item};
   const save=()=>{try{localStorage.setItem(key,JSON.stringify(config))}catch{}};
   const cache=new Map();
@@ -123,7 +126,7 @@
         input.onchange=()=>{config.extra[j]=input.checked;rebuild()};
       });
     });
-    add(box,"a","Consultar Mountain Catalogue ↗").href="#montanhas";
+
   }
   const dateAt=i=>new Date(Date.parse(config.start+"T00:00:00Z")+86400000*i);
   const date=(i,long=false)=>dateAt(i).toLocaleDateString("pt-PT",{timeZone:"UTC",day:"numeric",month:long?"long":"short",year:long?"numeric":undefined});
