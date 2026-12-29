@@ -212,7 +212,7 @@ function el(tag, text, cls) {
 }
 function showStats() {
   const d = current;
-  const days = d.parts?.length || 1;
+  const days = d.walkDays || d.parts?.length || 1;
   const vals = [
     ["Distância", fmt(d.k) + " km"],
     ["D+", d.up === null ? "—" : "+" + fmt(d.up, 0) + " m"],

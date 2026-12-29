@@ -72,6 +72,125 @@
     const description=parts.map(p=>p.label+(p.description?"\n"+p.description:"")).join("\n\n");
     return smoothView({segments,stageIndices,parts,label,description,k,pts:segments.flat(),wps,complete:parts.every(p=>p.complete)},0);
   }
+  // Bind joins to the actual neighbouring tracks, not to their position in the trip.
+  const joins=new Set(Array.isArray(config.joins)?config.joins:[]);
+  const edge=(a,b)=>JSON.stringify([a.id,b.id]);
+  const code=p=>"E"+(p.stageIndex+1);
+  function planDays(view){
+    const groups=[];
+    for(const p of view.parts){
+      const last=groups.at(-1);
+      if(last && joins.has(edge(last.at(-1),p)))last.push(p);
+      else groups.push([p]);
+    }
+    view.walkDays=groups.length;
+    return groups.map(parts=>{
+      if(parts.length===1)return parts[0];
+      const day=combine(parts,parts.map(code).join(" + ")+" · "+view.label);
+      day.walkDays=1;
+      routes.push(day);
+      return day;
+    });
+  }
+  let editOpen=false,highlight=null;
+  function showDay(p){
+    if(p.parts)focusOn(routes.indexOf(p));
+    else focusOn(0,p.stageIndex+1);
+  }
+  const metrics=p=>fmt(p.k,1)+" km · +"+fmt(p.up,0)+" / −"+fmt(p.down,0)+" m";
+  const displayed=p=>Number($("smooth").value)?smoothView(p,Number($("smooth").value)):p;
+  function editor(box){
+    const panel=add(box,"details",undefined,"connections joiner");
+    panel.open=editOpen;
+    panel.ontoggle=()=>{if(panel.isConnected)editOpen=panel.open};
+    add(panel,"summary","Juntar ou separar etapas");
+    add(panel,"p","Junta etapas seguidas do mesmo percurso. Cada junção liberta um dia. As distâncias incluem apenas o traçado do GPX.");
+    for(const {view,days} of blocks){
+      add(panel,"h3",view.label+" · "+days.length+" d");
+      const data=view.parts.map(displayed);
+      view.parts.forEach((p,i)=>{
+        const row=add(panel,"div",undefined,"joinRow");
+        const info=add(row,"div",p.label);
+        add(info,"small",metrics(data[i]));
+        if(!i)return;
+        const id=edge(view.parts[i-1],p),joined=joins.has(id);
+        const b=add(row,"button",joined?"Separar":"Juntar ↑");
+        const prev=code(view.parts[i-1]);
+        b.setAttribute("aria-label",joined?"Separar "+prev+" e "+code(p):"Juntar "+code(p)+" a "+prev);
+        b.dataset.boundary=p.stageIndex;
+        if(joined)row.classList.add("joined");
+        b.onclick=()=>{
+          const top=b.getBoundingClientRect().top;
+          if(joined)joins.delete(id);else joins.add(id);
+          config.joins=[...joins];editOpen=true;highlight=null;
+          rebuild();
+          const replacement=document.querySelector('[data-boundary="'+p.stageIndex+'"]');
+          replacement.focus({preventScroll:true});
+          window.scrollBy(0,replacement.getBoundingClientRect().top-top);
+        };
+        const day=days.find(d=>d.parts?.at(-1)===p);
+        if(day){
+          const combined=add(panel,"button",day.parts.map(code).join(" + ")+" · "+metrics(displayed(day))+" ↗","combined");
+          combined.onclick=()=>showDay(day);
+        }
+      });
+    }
+  }
+  const metricsList=[
+    ["Distância",p=>p.k,n=>fmt(n,1)+" km"],
+    ["Subida · D+",p=>p.up,n=>fmt(n,0)+" m"],
+    ["Descida · D−",p=>p.down,n=>fmt(n,0)+" m"],
+    ["Km-esforço",p=>p.k+p.up/100,n=>fmt(n,1)+" km-e"],
+    ["Tempo estimado",p=>p.k/4+p.up/600,n=>{const m=Math.round(n*60);return Math.floor(m/60)+" h "+String(m%60).padStart(2,"0")+" min"}]
+  ];
+  function chart(box,dated){
+    const card=add(box,"div",undefined,"effort");
+    const header=add(card,"div",undefined,"chartHeader");
+    add(header,"strong","Esforço diário");
+    const metric=add(header,"select");metric.setAttribute("aria-label","Medida de esforço diário");
+    metricsList.forEach(([label],i)=>add(metric,"option",label).value=i);
+    metric.value=metricsList[config.metric]?config.metric:0;
+    const plot=add(card,"div",undefined,"bars");
+    const readout=add(card,"div",undefined,"dayReadout");
+    readout.setAttribute("aria-live","polite");
+    const note=add(card,"small");
+    const data=dated.map(d=>d.part?displayed(d.part):null);
+    function paint(){
+      plot.replaceChildren();
+      const [label,get,format]=metricsList[+metric.value];
+      const values=data.map(p=>p&&p.complete!==false?get(p):p&&metric.value==="0"?p.k:null);
+      const maximum=Math.max(0,...values.filter(Number.isFinite));
+      const peak=values.indexOf(maximum);
+      const buttons=[];
+      function select(i){
+        highlight=i;
+        buttons.forEach((b,j)=>b.setAttribute("aria-pressed",String(i===j)));
+        const d=dated[i];
+        readout.replaceChildren();
+        const text=add(readout,"div");
+        add(text,"strong",date(i)+" · "+(data[i]?data[i].parts?.map(code).join(" + ")||code(data[i]):d.title));
+        add(text,"small",data[i]?label+" · "+(values[i]===null?"Sem dados":format(values[i])):(d.detail||"Dia livre"));
+        if(data[i])add(readout,"button","Ver dia").onclick=()=>showDay(d.part);
+      }
+      dated.forEach((d,i)=>{
+        const b=add(plot,"button",undefined,"bar");buttons.push(b);
+        const value=values[i];
+        const description=date(i)+" · "+(d.detail||d.title)+(value===null?"":" · "+format(value));
+        b.title=description;b.setAttribute("aria-label",description);
+        const col=add(b,"span");
+        const ink=add(col,"i");
+        if(value!==null)ink.style.height=Math.max(2,100*value/(maximum||1))+"%";
+        else ink.className="idle";
+        add(b,"small",String(i+5));
+        b.onclick=()=>select(i);
+      });
+      select(highlight??(peak<0?0:peak));
+      note.textContent=(peak>=0?"Máximo a "+(peak+5)+" de maio · "+format(maximum)+". ":"")+
+        (metric.value==="3"?"Distância + 1 km por 100 m de subida.":metric.value==="4"?"Estimativa a 4 km/h + 1 h por 600 m de subida. Exclui pausas, terreno e meteorologia.":"Toca numa barra para consultar o dia.");
+    }
+    metric.onchange=()=>{config.metric=+metric.value;highlight=null;paint();save()};
+    paint();
+  }
   let blocks=[],stages=[],transfers=[],keepOpen=false;
   function rebuild(){
     blocks=[];stages=[];
@@ -89,6 +208,8 @@
       stages.push(...numbered);
     });
     routes=[combine(stages,"Viagem completa"),...blocks.map(b=>b.view)];
+    for(const block of blocks)block.days=planDays(block.view);
+    routes[0].walkDays=blocks.reduce((n,b)=>n+b.days.length,0);
     transfers=blocks.slice(1).map((b,j)=>({key:blocks[j].i+"-"+b.i,label:names[blocks[j].i]+" → "+names[b.i]}));
     $("scope").replaceChildren();
     routes.forEach((r,i)=>add($("scope"),"option",r.label).value=i);
@@ -106,23 +227,23 @@
   function renderPaths(){
     const box=$("paths");box.replaceChildren();
     add(box,"h2","Percursos · "+fmt(routes[0].k,1)+" km");
-    add(box,"p","Cada etapa conta como um dia. Para estudar um troço sem alterar o plano, usa o seletor acima do mapa.");
+    add(box,"p","Podes juntar etapas no calendário. Para estudar um troço sem alterar o plano, usa o seletor acima do mapa.");
     groups.forEach((g,i)=>{
       const label=add(box,"label",names[i]);label.htmlFor="path"+i;
       const line=add(box,"div",undefined,"line"),sel=add(line,"select");sel.id=label.htmlFor;
       const chosen=g[config.pick[i]];
       add(sel,"option","Não incluir").value=-1;
       sel.firstChild.disabled=!!chosen&&blocks.length===1;
-      g.forEach((r,j)=>{const a=prepare(r);add(sel,"option",r.name+" · "+a.length+" d · "+fmt(sum(a),1)+" km").value=j});
+      g.forEach((r,j)=>{const a=prepare(r);add(sel,"option",r.name+" · "+a.length+" etapas · "+fmt(sum(a),1)+" km").value=j});
       sel.value=config.pick[i];
       sel.onchange=()=>{config.pick[i]=+sel.value;rebuild()};
       if(!chosen)return;
       const index=blocks.findIndex(b=>b.i===i);
       add(line,"button","Ver").onclick=()=>focusOn(index+1);
       const v=blocks[index].view;
-      add(box,"small",v.parts.length+" dias · "+fmt(v.k,1)+" km · D+ "+fmt(v.up,0)+" m · D− "+fmt(v.down,0)+" m");
+      add(box,"small",v.walkDays+" d · "+fmt(v.k,1)+" km · D+ "+fmt(v.up,0)+" m · D− "+fmt(v.down,0)+" m");
       if(i===1)extras.forEach((r,j)=>{
-        const l=add(box,"label"," "+r.name+" (+1 dia)");
+        const l=add(box,"label"," "+r.name+" (+1 etapa)");
         const input=el("input");input.type="checkbox";input.checked=config.extra[j];l.prepend(input);
         input.onchange=()=>{config.extra[j]=input.checked;rebuild()};
       });
@@ -142,9 +263,9 @@
         const count=Math.max(0,Math.min(slots,Math.trunc(config.via[t.key]??1)));
         for(let n=0;n<count;n++)tasks.push({title:"Transição",detail:t.label});
       }
-      for(const part of view.parts)tasks.push({title:names[i],detail:part.label,part});
+      for(const part of blocks[j].days)tasks.push({title:names[i],detail:part.parts?.map(p=>p.label).join(" + ")||part.label,part});
     });
-    const transit=tasks.length-stages.length, balance=slots-tasks.length;
+    const transit=tasks.length-routes[0].walkDays, balance=slots-tasks.length;
     const free=Math.max(0,balance);
     // Migrate the former single rest block where there is still room.
     if(!Array.isArray(config.restDates)){
@@ -162,7 +283,7 @@
     dated.push({title:"Voo de regresso",detail:"Dia reservado",flight:true});
     const excess=tasks.slice(cursor);
     const warning=balance===-1?"Falta 1 dia antes do voo de regresso.":"Faltam "+(-balance)+" dias antes do voo de regresso.";
-    const summary=stages.length+" a pé · "+transit+" em trânsito · "+free+" de descanso";
+    const summary=routes[0].walkDays+" a pé · "+transit+" em trânsito · "+free+" de descanso";
     const brief=$("brief");brief.replaceChildren();
     add(brief,"span","5 → 23 de maio de 2027 · 19 dias");
     add(brief,"br");add(brief,"b",summary);
@@ -180,6 +301,7 @@
       add(alert,"p","Sem espaço no calendário");
       for(const t of excess)add(alert,"div",t.title+" · "+t.detail);
     }
+    editor(agenda);
     if(transfers.length){
       const panel=add(agenda,"details",undefined,"connections");
       panel.open=!!excess.length||keepOpen;
@@ -197,6 +319,7 @@
       }
       panel.ontoggle=()=>{if(panel.isConnected)keepOpen=panel.open};
     }
+    chart(agenda,dated);
     if(free)add(agenda,"p","Nos dias de descanso, escolhe outra data para mover a folga. As etapas mantêm a ordem.");
     const week=add(agenda,"div",undefined,"week");
     dated.forEach(({title,detail,part,flight,rest},i)=>{
@@ -222,8 +345,8 @@
         };
       }
       if(part){
-        add(body,"small",fmt(part.k,1)+" km · +"+fmt(part.up,0)+" / −"+fmt(part.down,0)+" m");
-        d.onclick=()=>focusOn(0,part.stageIndex+1);
+        add(body,"small",metrics(displayed(part)));
+        d.onclick=()=>showDay(part);
       }
     });
   }
@@ -237,5 +360,6 @@
       });
     };
   });
+  $("smooth").addEventListener("change",schedule);
   rebuild();
 })().catch(err=>{$("brief").textContent="Não foi possível carregar os percursos. Volta a abrir com ligação à Internet.";console.error(err)});
