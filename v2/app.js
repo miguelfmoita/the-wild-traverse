@@ -220,6 +220,8 @@ function showStats() {
     ["km/dia", fmt(d.k / days, 1) + " km"],
     ["D+/dia", d.up === null ? "—" : "+" + fmt(d.up / days, 0) + " m"],
     ["D−/dia", d.down === null ? "—" : "−" + fmt(d.down / days, 0) + " m"],
+    ["Alt. mín.", d.min === null ? "—" : fmt(d.min, 0) + " m"],
+    ["Alt. máx.", d.max === null ? "—" : fmt(d.max, 0) + " m"],
   ];
   $("stats").replaceChildren(
     ...vals.map(([k, v]) => {
