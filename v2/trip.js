@@ -371,7 +371,9 @@
       }
       panel.ontoggle=()=>{if(panel.isConnected)keepOpen=panel.open};
     }
-    chart(agenda,dated);
+    const effortPanel=$("dailyEffort");
+    if(effortPanel)effortPanel.replaceChildren();
+    chart(effortPanel||agenda,dated);
     if(free)add(agenda,"p","Nos dias de descanso, escolhe outra data para mover a folga. As etapas mantêm a ordem.");
     const week=add(agenda,"div",undefined,"week");
     dated.forEach(({title,detail,part,flight,rest},i)=>{
