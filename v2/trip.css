@@ -46,3 +46,15 @@ main{padding:10px;max-width:1180px}
 .route-summary #stats .stat{grid-column:span 2}
 .route-summary #stats .stat:nth-child(n+7){grid-column:span 3;display:flex;align-items:center;justify-content:space-between;background:white}
 .route-summary #stats .stat:nth-child(n+7) b{font-size:14px}
+#brief .flightWarning{font-weight:700;color:#fff4d8;background:#78411f;border-radius:6px;margin-top:6px;padding:5px 9px}
+.trip .capacity{width:100%;margin-top:9px;font-size:14px;white-space:normal}
+.trip .over{padding:10px;border:1px solid #ba6a2c;background:#fff2df;color:#653212;border-radius:8px;font-size:14px;line-height:1.5}
+.trip .over p{margin:5px 0}
+#agenda .flight{background:#17383d;color:white}
+#agenda .flight small{color:#edd4a3}
+#agenda .rest{background:#e2f2ed;border:1px dashed #17666d}
+#agenda .rest select{display:block;font-size:14px;padding:6px 3px;margin-top:5px;min-height:40px}
+.connections{margin:10px 0;padding:9px 12px;border:1px solid #d5e0dc;border-radius:9px}
+.connections summary{font-weight:650;cursor:pointer}
+.connections select{width:98px;flex-shrink:0;min-height:42px}
+#agenda .day>*{min-width:0;overflow-wrap:anywhere}

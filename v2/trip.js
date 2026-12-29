@@ -17,8 +17,9 @@
   const groups=[extract(0),extract(1),extract(2)];
   pages.length=0;
   const key="wild-traverse-preview-2";
-  const config={pick:[0,0,0],extra:[false,false],start:"2027-05-05",out:1,back:1,rest:0,after:"",via:{"0-1":1,"1-2":1,"0-2":1}};
+  const config={pick:[0,0,0],extra:[false,false],via:{"0-1":1,"1-2":1,"0-2":1}};
   try{Object.assign(config,JSON.parse(localStorage.getItem(key)))}catch{}
+  delete config.start;delete config.out;delete config.back;
   // Older plans could contain only standalone mountains.
   config.pick=groups.map((g,i)=>g[config.pick?.[i]] ? Number(config.pick[i]) : -1);
   if(config.pick.every(i=>i<0)) config.pick.fill(0);
@@ -71,7 +72,7 @@
     const description=parts.map(p=>p.label+(p.description?"\n"+p.description:"")).join("\n\n");
     return smoothView({segments,stageIndices,parts,label,description,k,pts:segments.flat(),wps,complete:parts.every(p=>p.complete)},0);
   }
-  let blocks=[],stages=[],transfers=[],calendar=[];
+  let blocks=[],stages=[],transfers=[],keepOpen=false;
   function rebuild(){
     blocks=[];stages=[];
     groups.forEach((g,i)=>{
@@ -128,59 +129,98 @@
     });
 
   }
-  const dateAt=i=>new Date(Date.parse(config.start+"T00:00:00Z")+86400000*i);
-  const date=(i,long=false)=>dateAt(i).toLocaleDateString("pt-PT",{timeZone:"UTC",day:"numeric",month:long?"long":"short",year:long?"numeric":undefined});
+  // UTC days avoid DST and timezone shifts on travelling devices.
+  const departure=Date.UTC(2027,4,5),returnFlight=Date.UTC(2027,4,23);
+  const dayMs=86400000, slots=(returnFlight-departure)/dayMs-1;
+  const dateAt=i=>new Date(departure+i*dayMs);
+  const date=i=>dateAt(i).toLocaleDateString("pt-PT",{timeZone:"UTC",weekday:"short",day:"numeric",month:"short"});
   function schedule(){
-    calendar=[];
-    function append(n,title,detail=""){for(let j=0;j<n;j++)calendar.push({title,detail})}
-    append(config.out,"Viagem de ida");
-    const stop=stages.find(p=>p.id===config.after)||stages.at(-1);
+    const tasks=[];
     blocks.forEach(({i,view},j)=>{
-      if(j){const t=transfers[j-1];append(config.via[t.key]||0,"Transição",t.label)}
-      for(const p of view.parts){
-        calendar.push({title:names[i],detail:p.label,part:p});
-        if(p===stop)append(config.rest,"Paragem",names[i]);
+      if(j){
+        const t=transfers[j-1];
+        const count=Math.max(0,Math.min(slots,Math.trunc(config.via[t.key]??1)));
+        for(let n=0;n<count;n++)tasks.push({title:"Transição",detail:t.label});
       }
+      for(const part of view.parts)tasks.push({title:names[i],detail:part.label,part});
     });
-    append(config.back,"Viagem de regresso");
-    const n=calendar.length;
-    $("brief").replaceChildren();
-    add($("brief"),"span",date(0,true)+" → "+date(n-1,true));
-    add($("brief"),"br");
-    add($("brief"),"b",stages.length+" dias a pé · "+n+" dias no total");
-    const box=$("days");box.replaceChildren();
-    add(box,"h2","Fim da viagem · "+date(n-1,true));
-    add(box,"p",stages.length+" dias a pé · "+(n-stages.length-config.rest)+" de viagem e transições · "+config.rest+" de paragem");
-    function field(name,obj,k,type="number"){
-      const l=add(box,"label",name,"field"),input=add(l,"input");
-      input.type=type;input.value=obj[k]??0;
-      if(type==="number"){input.min=0;input.max=365}
-      input.onchange=()=>{
-        if(!input.value||!input.checkValidity()){input.value=obj[k]??0;return}
-        obj[k]=type==="number"?+input.value:input.value;
-        schedule();save();
-      };
+    const transit=tasks.length-stages.length, balance=slots-tasks.length;
+    const free=Math.max(0,balance);
+    // Migrate the former single rest block where there is still room.
+    if(!Array.isArray(config.restDates)){
+      const index=tasks.findIndex(t=>t.part?.id===config.after);
+      config.restDates=[];
+      if(index>=0)for(let n=0;n<Math.min(config.rest,free);n++)config.restDates.push(index+2+n);
+      delete config.after;delete config.rest;
     }
-    field("Data de início",config,"start","date");
-    field("Viagem de ida",config,"out");
-    transfers.forEach(t=>field(t.label,config.via,t.key));
-    field("Dias de paragem",config,"rest");
-    if(config.rest){
-      const l=add(box,"label","Paragem depois de"),sel=add(l,"select");
-      stages.forEach(p=>add(sel,"option",p.label).value=p.id);sel.value=stop.id;
-      sel.onchange=()=>{config.after=sel.value;schedule();save()};
-    }
-    field("Viagem de regresso",config,"back");
-    add(box,"p","Última caminhada · "+date(calendar.findLastIndex(d=>d.part),true)+" · Média de "+fmt(routes[0].k/stages.length,1)+" km por dia a pé.");
+    const rests=new Set(config.restDates.filter(i=>Number.isInteger(i)&&i>=1&&i<=slots).slice(0,free));
+    for(let i=slots;rests.size<free;i--)rests.add(i);
+    // Keep chosen dates even when temporarily previewing a longer route.
+    const dated=[{title:"Voo de ida",detail:"Dia reservado",flight:true}];
+    let cursor=0;
+    for(let i=1;i<=slots;i++)dated.push(rests.has(i)?{title:"Descanso",rest:true}:tasks[cursor++]);
+    dated.push({title:"Voo de regresso",detail:"Dia reservado",flight:true});
+    const excess=tasks.slice(cursor);
+    const warning=balance===-1?"Falta 1 dia antes do voo de regresso.":"Faltam "+(-balance)+" dias antes do voo de regresso.";
+    const summary=stages.length+" a pé · "+transit+" em trânsito · "+free+" de descanso";
+    const brief=$("brief");brief.replaceChildren();
+    add(brief,"span","5 → 23 de maio de 2027 · 19 dias");
+    add(brief,"br");add(brief,"b",summary);
+    if(excess.length)add(brief,"div","⚠ "+warning,"flightWarning");
+    $("paths").querySelector(".capacity")?.remove();
+    const status=add($("paths"),"button",excess.length?"⚠ "+warning+" Ver calendário":"Ver calendário · "+free+" d de descanso","capacity");
+    status.classList.toggle("over",!!excess.length);
+    status.onclick=()=>{document.querySelector('[data-tab="agenda"]').click();$("agenda").scrollIntoView({block:"start"})};
     const agenda=$("agenda");agenda.replaceChildren();
-    add(agenda,"h2","Calendário · "+n+" dias");
+    add(agenda,"h2","Maio de 2027");
+    add(agenda,"p","17 dias entre voos · "+summary);
+    if(excess.length){
+      const alert=add(agenda,"div",undefined,"over");
+      add(alert,"strong",warning);
+      add(alert,"p","Sem espaço no calendário");
+      for(const t of excess)add(alert,"div",t.title+" · "+t.detail);
+    }
+    if(transfers.length){
+      const panel=add(agenda,"details",undefined,"connections");
+      panel.open=!!excess.length||keepOpen;
+      add(panel,"summary","Transições · "+transit+(transit===1?" dia":" dias"));
+      add(panel,"p","Reserva dias inteiros para mudar de percurso. Escolhe 0 se te deslocares num dia de caminhada.");
+      for(const t of transfers){
+        const label=add(panel,"label",t.label,"field");
+        const select=add(label,"select");
+        for(let i=0;i<=slots;i++)add(select,"option",i+(i===1?" dia":" dias")).value=i;
+        select.value=Math.min(slots,config.via[t.key]??1);
+        select.onchange=()=>{
+          config.via[t.key]=Number(select.value);
+          keepOpen=true;schedule();save();
+        };
+      }
+      panel.ontoggle=()=>{if(panel.isConnected)keepOpen=panel.open};
+    }
+    if(free)add(agenda,"p","Nos dias de descanso, escolhe outra data para mover a folga. As etapas mantêm a ordem.");
     const week=add(agenda,"div",undefined,"week");
-    calendar.forEach(({title,detail,part},i)=>{
+    dated.forEach(({title,detail,part,flight,rest},i)=>{
       const d=add(week,part?"button":"div",undefined,part?"day":"day extra");
-      if(!i)d.style.setProperty("--first-day", (dateAt(0).getUTCDay()+6)%7+1);
-      add(d,"time",dateAt(i).toLocaleDateString("pt-PT",{weekday:"short",timeZone:"UTC"})+" "+date(i));
+      if(!i)d.style.setProperty("--first-day",(dateAt(0).getUTCDay()+6)%7+1);
+      add(d,"time",date(i)).dateTime=dateAt(i).toISOString().slice(0,10);
       const body=add(d,"span",title);
       if(detail)add(body,"small",detail);
+      if(flight)d.classList.add("flight");
+      if(rest){
+        d.classList.add("rest");
+        const move=add(body,"select");
+        move.setAttribute("aria-label","Mover descanso de "+date(i));
+        add(move,"option","Mover para…").value=i;
+        for(let j=1;j<=slots;j++)if(!rests.has(j))add(move,"option",date(j)).value=j;
+        move.onchange=()=>{
+          const target=Number(move.value);
+          rests.delete(i);rests.add(target);
+          config.restDates=[...rests].reverse();
+          schedule();save();
+          const control=$("agenda").querySelectorAll(".day")[target].querySelector("select");
+          control.focus({preventScroll:true});control.scrollIntoView({block:"nearest"});
+        };
+      }
       if(part){
         add(body,"small",fmt(part.k,1)+" km · +"+fmt(part.up,0)+" / −"+fmt(part.down,0)+" m");
         d.onclick=()=>focusOn(0,part.stageIndex+1);
