@@ -58,13 +58,7 @@ main{padding:10px;max-width:1180px}
 .connections summary{font-weight:650;cursor:pointer}
 .connections select{width:98px;flex-shrink:0;min-height:42px}
 #agenda .day>*{min-width:0;overflow-wrap:anywhere}
-.joiner h3{margin:18px 0 6px;font-size:15px;color:#17666d}
-.joinRow,.chartHeader,.dayReadout{display:flex;align-items:center;justify-content:space-between;gap:6px}
-.joinRow{padding:9px 0;border-top:1px solid #d7e1df;font-size:14px;overflow-wrap:anywhere}
-.joinRow.joined{border-top:1px dashed #17666d;background:#edf6f3}
-.joinRow button,.dayReadout button{white-space:nowrap;font-size:13px;padding:8px;min-height:40px}
-.joinRow small,.dayReadout small{margin:2px 0 0;font-size:12px}
-.joiner .combined{background:#17666d;color:white;width:100%;font-size:13px;white-space:normal;margin-bottom:8px}
+.chartHeader,.dayReadout{display:flex;align-items:center;justify-content:space-between;gap:6px}
 .effort{margin:14px 0}
 .chartHeader select{width:auto;max-width:53%;padding:6px;font-size:14px}
 .bars{display:grid;grid-template-columns:repeat(19,minmax(0,1fr));margin:12px 0 6px}
@@ -77,3 +71,15 @@ main{padding:10px;max-width:1180px}
 .bar[aria-pressed=true] small{font-weight:bold;text-decoration:underline;color:#17383d}
 .dayReadout{padding:8px 10px;border-radius:8px;background:#eef5f3;min-height:60px;font-size:14px}
 .effort>small{font-size:12px}
+.gpxTools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.gpxTools input[hidden]{display:none}
+.gpxTools button{font-size:14px;min-height:42px}
+.gpxTools button:first-of-type,.previewGPX button:last-child{color:white;background:#17666d}
+.previewGPX{padding:18px;border:1px solid #d5e0dc;border-radius:14px;max-width:min(440px,92vw);max-height:85dvh;color:#17383d;overflow-wrap:anywhere}
+.previewGPX::backdrop{background:#102d32aa}
+.previewGPX h2{margin:0;font-size:20px}
+.previewGPX p,.previewGPX li{font-size:14px;line-height:1.45}
+.previewGPX ol{padding-left:22px;max-height:28dvh;overflow:auto}
+.previewGPX .gpxTools{justify-content:flex-end}
+.previewGPX .gpxTools button:first-child{color:#17383d;background:white}
+#paths small,#choices button{overflow-wrap:anywhere}
