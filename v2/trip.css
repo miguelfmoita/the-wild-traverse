@@ -126,3 +126,16 @@ nav:has([data-tab="scenarios"]){display:grid;grid-template-columns:1fr 1fr 1.18f
 .planDialog label{display:block;font-weight:650}
 .planDialog input{display:block;margin-top:12px;padding:10px;width:100%;border:1px solid #99aeaa;border-radius:8px;font-size:16px}
 @media(max-width:375px){.planTable,.planTable button{font-size:12px}.planTable th{font-size:11px}}
+#dayLink{color:#17666d;font-weight:600;background:transparent;border:none;text-align:left;padding:5px 0;margin:0 0 5px;min-height:36px;font-size:14px}
+#dayLink::first-letter,.mapDate::first-letter{text-transform:uppercase}
+#agenda [data-stage].linked{outline:3px solid #17666d;outline-offset:-2px;background:#dff1ed;color:#17383d}
+#agenda .over [data-stage]{display:block;width:100%;margin-top:5px;text-align:left;font-size:14px;white-space:normal}
+.stagePopup .leaflet-popup-content{margin:14px 16px}
+.mapDay{font:13px/1.45 system-ui;color:#17383d;overflow-wrap:anywhere;min-width:min(210px,60vw)}
+.mapDay strong{display:block;font-size:15px;line-height:1.25;max-height:4.9em;overflow:auto;margin:5px 0 2px}
+.mapDate{font-weight:700;color:var(--trail);padding-right:12px}
+.mapStats{margin-top:6px;font-weight:600}
+.mapActions{display:flex;gap:6px;margin-top:10px}
+.mapActions button{flex:1;padding:6px 5px;font:600 13px system-ui;min-height:40px}
+.mapActions button:first-child{background:#17666d;color:white}
+@media(max-height:500px){.mapDay{line-height:1.2}.mapDay strong{max-height:2.6em}.mapActions{margin-top:4px}.stagePopup .leaflet-popup-content{margin:9px 14px}}

@@ -128,6 +128,7 @@ function stageColor(view,segment=0){
   const part=view.parts?.[view.stageIndices?.[segment]] ?? view;
   return trailStyles[part.trailId].color;
 }
+let calendarBridge;
 function stageCircles(view){
   const parts=view.parts?.length?view.parts:[view];
   function circle(p,part,label,title,end=false){
@@ -135,7 +136,7 @@ function stageCircles(view){
     chip.style.setProperty("--trail",stageColor(part));
     const icon=L.divIcon({className:"stageCircle",html:chip,iconSize:[26,26],iconAnchor:[13,13]});
     L.marker(xy(p),{icon,title,zIndexOffset:end?1000:1500})
-      .bindTooltip(el("span",title),{direction:"top",offset:[0,-13]}).addTo(endLayer);
+      .on("click",()=>calendarBridge?.showStageInfo(part.stageIndex,xy(p))).addTo(endLayer);
   }
   parts.forEach((part,i)=>{
     const start=part.pts[0],finish=part.pts.at(-1),next=parts[i+1];
@@ -169,6 +170,7 @@ function spaceCircles(){
 }
 map.on("zoomend",spaceCircles);
 function mapDraw() {
+  map.closePopup();
   routeLayer.clearLayers();
   endLayer.clearLayers();
   if (!current) return;
@@ -176,7 +178,11 @@ function mapDraw() {
     L.polyline(s.map(xy), {
       color: "white",
       weight: 7,
-      interactive: false,
+      interactive: true,
+      bubblingMouseEvents: false,
+    }).on("click",e=>{
+      const part=current.parts?.[current.stageIndices?.[i]]??current;
+      calendarBridge?.showStageInfo(part.stageIndex,e.latlng);
     }).addTo(routeLayer);
     L.polyline(s.map(xy), {
       color: stageColor(current, i),
@@ -531,6 +537,7 @@ function activate(i, j = 0, preserve = false) {
   $("readout").textContent = "";
   $("title").hidden = !j;
   $("title").textContent = current.label;
+  calendarBridge?.updateDayLink();
   $("scope").value = i;
   $("all").disabled = !i && !j;
   $("descScope").textContent = j ? "· " + current.label : "· Percurso completo";

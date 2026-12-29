@@ -510,7 +510,69 @@
   const dayMs=86400000, slots=(returnFlight-departure)/dayMs-1;
   const dateAt=i=>new Date(departure+i*dayMs);
   const date=i=>dateAt(i).toLocaleDateString("pt-PT",{timeZone:"UTC",weekday:"short",day:"numeric",month:"short"});
+  // Look dates up by global stage index, including in an isolated route.
+  const dayIndex=new Map();
+  function dateLabel(part){
+    const i=dayIndex.get(part.stageIndex);
+    return i==null?"Sem data · fora do calendário":dateAt(i).toLocaleDateString("pt-PT",{timeZone:"UTC",weekday:"long",day:"numeric",month:"long"});
+  }
+  function markDay(index){
+    const agenda=$("agenda");
+    agenda.querySelectorAll("[data-stage].linked").forEach(d=>d.classList.remove("linked"));
+    if(index==null)return;
+    const day=agenda.querySelector('[data-stage="'+index+'"]');
+    day?.classList.add("linked");
+    return day;
+  }
+  function leaveFullScreen(){
+    map.closePopup();
+    if(document.body.classList.contains("immersive"))$("immersiveToggle").click();
+  }
+  function goToDay(part){
+    leaveFullScreen();
+    if($("agenda").hidden)document.querySelector('[data-tab="agenda"]').click();
+    const day=markDay(part.stageIndex);
+    if(day)requestAnimationFrame(()=>{
+      day.focus({preventScroll:true});
+      day.scrollIntoView({block:"center"});
+    });
+  }
+  function updateDayLink(){
+    const part=current?.stageIndex==null?null:stages[current.stageIndex];
+    const back=$("dayLink");
+    back.hidden=!part;
+    if(part){
+      back.textContent=dateLabel(part)+" · Ver calendário ↑";
+      back.onclick=()=>goToDay(part);
+    }
+    markDay(part?.stageIndex);
+  }
+  function showStageInfo(index,location){
+    const part=stages[index];
+    if(!part)return;
+    const p=displayed(part);
+    const card=el("div",undefined,"mapDay");
+    card.style.setProperty("--trail",stageColor(part));
+    add(card,"div",dateLabel(part),"mapDate");
+    add(card,"strong",part.label);
+    add(card,"div",names[part.trailId]);
+    add(card,"div",fmt(p.k,1)+" km · "+(p.complete?"D+ "+fmt(p.up,0)+" m · D− "+fmt(p.down,0)+" m":"Desnível indisponível"),"mapStats");
+    const [,estimate,format]=metricsList[4];
+    add(card,"div",p.complete?"Tempo estimado · "+format(estimate(p)):"Tempo indisponível");
+    const actions=add(card,"div",undefined,"mapActions");
+    add(actions,"button","Calendário").onclick=()=>goToDay(part);
+    if(current.stageIndex!==index)add(actions,"button","Ver etapa").onclick=()=>{leaveFullScreen();showDay(part)};
+    const bounds=$("map").getBoundingClientRect();
+    const glass=$("imGlass").getBoundingClientRect();
+    const full=document.body.classList.contains("immersive");
+    const bottom=full&&glass.height?Math.min(bounds.height*.42,bounds.bottom-glass.top+6):25;
+    L.popup({className:"stagePopup",maxWidth:Math.min(295,bounds.width-58),autoPanPaddingTopLeft:[10,full?65:12],autoPanPaddingBottomRight:[10,bottom],offset:[0,-6]})
+      .setLatLng(location).setContent(card).openOn(map);
+  }
+  calendarBridge={showStageInfo,updateDayLink};
   function schedule(){
+    map.closePopup();
+    dayIndex.clear();
     const tasks=[];
     blocks.forEach(({i,view},j)=>{
       if(j){
@@ -557,7 +619,10 @@
       const alert=add(agenda,"div",undefined,"over");
       add(alert,"strong",warning);
       add(alert,"p","Sem espaço no calendário");
-      for(const t of excess)add(alert,"div",t.title+" · "+t.detail);
+      for(const t of excess){
+        const row=add(alert,t.part?"button":"div",t.title+" · "+t.detail);
+        if(t.part){row.dataset.stage=t.part.stageIndex;row.onclick=()=>showDay(t.part)}
+      }
     }
 
     {
@@ -619,10 +684,13 @@
       if(flight)d.classList.add("flight");
       if(rest)d.classList.add("rest");
       if(part){
+        dayIndex.set(part.stageIndex,i);
+        d.dataset.stage=part.stageIndex;
         add(body,"small",metrics(displayed(part)));
         d.onclick=()=>showDay(part);
       }
     });
+    updateDayLink();
   }
   document.querySelectorAll("[data-tab]").forEach(b=>{
     b.setAttribute("aria-expanded","false");
