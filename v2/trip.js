@@ -123,7 +123,7 @@
         input.onchange=()=>{config.extra[j]=input.checked;rebuild()};
       });
     });
-    add(box,"a","Consultar Mountain Catalogue ↗").href=new URL("Mountain_Catalogue.html",root);
+    add(box,"a","Consultar Mountain Catalogue ↗").href="#montanhas";
   }
   const dateAt=i=>new Date(Date.parse(config.start+"T00:00:00Z")+86400000*i);
   const date=(i,long=false)=>dateAt(i).toLocaleDateString("pt-PT",{timeZone:"UTC",day:"numeric",month:long?"long":"short",year:long?"numeric":undefined});
