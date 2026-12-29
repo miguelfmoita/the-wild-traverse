@@ -69,7 +69,6 @@ function nearest(segments, w) {
 }
 let routes = [],
   current = null,
-  selected = -1,
   hover = null,
   plot = null;
 const map = L.map("map", { zoomControl: true }).setView([57, -5.6], 7);
@@ -98,7 +97,6 @@ const bases = {
 };
 let baseLayer;
 const routeLayer = L.layerGroup().addTo(map),
-  wpLayer = L.layerGroup().addTo(map),
   endLayer = L.layerGroup().addTo(map),
   hoverLayer = L.layerGroup().addTo(map);
 function setBase() {
@@ -113,14 +111,6 @@ function setBase() {
 setBase();
 $("base").onchange = setBase;
 const xy = (p) => [p.lat, p.lon];
-function icon(cls, txt) {
-  return L.divIcon({
-    className: cls,
-    html: txt,
-    iconSize: [24, 24],
-    iconAnchor: [12, 12],
-  });
-}
 function fit() {
   if (current)
     map.fitBounds(L.latLngBounds(current.pts.map(xy)), {
@@ -128,56 +118,58 @@ function fit() {
       maxZoom: 16,
     });
 }
-function drawStageFlags(view) {
-  const parts = view.parts?.length > 1 ? view.parts : [view];
-  const start = view.pts[0],
-    finish = view.pts.at(-1);
-  const loop = dist(start, finish) < 0.025;
-  function flag(point, label, title) {
-    const tip = document.createElement("span");
-    tip.textContent = title;
-    const icon = L.divIcon({
-      className: "stageFlag",
-      html: label,
-      iconSize: [Math.max(32, label.length * 9 + 8), 24],
-      iconAnchor: [2, 39],
-    });
-    L.marker(xy(point), { icon, title, zIndexOffset: 1500 })
-      .bindTooltip(tip, { direction: "top", offset: [14, -38] })
-      .addTo(endLayer);
-  }
-  flag(
-    start,
-    loop ? "A/B" : "A",
-    (loop ? "Início / fim" : "Início") + " · " + parts[0].label,
-  );
-  for (let i = 1; i < parts.length; i++) {
-    const prev = parts[i - 1].pts.at(-1),
-      next = parts[i].pts[0];
-    const gap = dist(prev, next) > 0.025;
-    if (gap) flag(prev, "F" + (parts[i-1].stageIndex + 1), "Fim · " + parts[i - 1].label);
-    flag(
-      next,
-      "E" + (parts[i].stageIndex + 1),
-      (gap ? "Início · " : "Fim de " + parts[i - 1].label + " → ") +
-        parts[i].label,
-    );
-  }
-  if (!loop) flag(finish, "B", "Fim · " + parts.at(-1).label);
-}
-// Use the original stage order even when only one stage is visible.
-const stagePalette = [
-  "#006bb0", "#ce4800", "#00785e", "#8a45ad",
-  "#a76b00", "#243e83", "#bc306a", "#486b20",
+// Fixed IDs come from the three route selectors, independent of visible stages.
+const trailStyles = [
+  {name:"Skye",color:"#006bb0"},
+  {name:"Knoydart",color:"#bd4800"},
+  {name:"WHW",color:"#00765b"}
 ];
-function stageColor(view, segment = 0) {
-  const i = view.stageIndex ?? view.parts?.[view.stageIndices?.[segment]]?.stageIndex;
-  if (i == null) return "#17666d";
-  return stagePalette[i] ?? `hsl(${(i * 137.508) % 360} 72% ${i % 2 ? 34 : 43}%)`;
+function stageColor(view,segment=0){
+  const part=view.parts?.[view.stageIndices?.[segment]] ?? view;
+  return trailStyles[part.trailId].color;
 }
+function stageCircles(view){
+  const parts=view.parts?.length?view.parts:[view];
+  function circle(p,part,label,title,end=false){
+    const chip=el("span",label,end?"trailDot finish":"trailDot");
+    chip.style.setProperty("--trail",stageColor(part));
+    const icon=L.divIcon({className:"stageCircle",html:chip,iconSize:[26,26],iconAnchor:[13,13]});
+    L.marker(xy(p),{icon,title,zIndexOffset:end?1000:1500})
+      .bindTooltip(el("span",title),{direction:"top",offset:[0,-13]}).addTo(endLayer);
+  }
+  parts.forEach((part,i)=>{
+    const start=part.pts[0],finish=part.pts.at(-1),next=parts[i+1];
+    const loop=dist(start,finish)<0.025;
+    const prefix=loop?"Início e fim":"Início";
+    circle(start,part,String(part.stageIndex+1),prefix+" · "+part.label);
+    if(!loop&&(!next||dist(finish,next.pts[0])>0.025)){
+      circle(finish,part,next?"F"+(part.stageIndex+1):"B","Fim · "+part.label,true);
+    }
+  });
+}
+function trailLegend(view){
+  const ids=new Set((view.parts??[view]).map(p=>p.trailId));
+  $("trailLegend").replaceChildren(...Array.from(ids,id=>{
+    const item=el("span",trailStyles[id].name);
+    item.style.setProperty("--trail",trailStyles[id].color);
+    return item;
+  }));
+}
+function spaceCircles(){
+  const nodes=endLayer.getLayers().map(marker=>({
+    chip:marker.getElement()?.firstElementChild,
+    pos:map.latLngToLayerPoint(marker.getLatLng())
+  }));
+  for(const node of nodes){
+    let gap=Infinity;
+    for(const other of nodes)if(other!==node)gap=Math.min(gap,node.pos.distanceTo(other.pos));
+    node.chip?.classList.toggle("compact",gap<27);
+    node.chip?.classList.toggle("tiny",gap<18);
+  }
+}
+map.on("zoomend",spaceCircles);
 function mapDraw() {
   routeLayer.clearLayers();
-  wpLayer.clearLayers();
   endLayer.clearLayers();
   if (!current) return;
   for (const [i, s] of current.segments.entries()) {
@@ -192,17 +184,8 @@ function mapDraw() {
       interactive: false,
     }).addTo(routeLayer);
   }
-  if ($("ends").checked) drawStageFlags(current);
-  if ($("wps").checked)
-    current.wps.forEach((w, i) => {
-      const m = L.marker(xy(w), { icon: icon("wpicon", String(i + 1)) }).addTo(
-        wpLayer,
-      );
-      const tip = document.createElement("span");
-      tip.textContent = w.name;
-      m.bindTooltip(tip);
-      m.on("click", () => selectWP(i, true));
-    });
+  trailLegend(current);
+  if ($("ends").checked) { stageCircles(current);spaceCircles(); }
 }
 function el(tag, text, cls) {
   const n = document.createElement(tag);
@@ -230,16 +213,6 @@ function showStats() {
       return n;
     }),
   );
-}
-function selectWP(i, focus) {
-  selected = i;
-  const w = current.wps[i];
-  wpLayer.getLayers().forEach((m, j) => {
-    m.getElement()?.classList.toggle("chosen", j === i);
-    m.setZIndexOffset(j === i ? 1000 : 0);
-  });
-  if (focus) map.setView(xy(w), Math.max(map.getZoom(), 15));
-  drawProfile();
 }
 function interpolate(a, b, k) {
   const t = b.k === a.k ? 0 : Math.max(0, Math.min(1, (k - a.k) / (b.k - a.k)));
@@ -376,34 +349,6 @@ function drawProfile() {
     ctx.restore();
   }
   if ($("ends").checked) for (const ref of refs) marks(ref.marks, ref.color);
-  const labels = [];
-  if ($("wps").checked)
-    d.wps.forEach((p, i) => {
-      const ps = [p];
-      ps.forEach((q, j) => {
-        const xx = x(q.k);
-        if (
-          i !== selected &&
-          (labels.some((v) => Math.abs(v - xx) < 25) ||
-            (selected >= 0 && Math.abs(xx - x(d.wps[selected].k)) < 25))
-        )
-          return;
-        labels.push(xx);
-        ctx.setLineDash([3, 3]);
-        ctx.strokeStyle = selected === i ? "#855b16" : "#9ba8a7";
-        ctx.beginPath();
-        ctx.moveTo(xx, 12);
-        ctx.lineTo(xx, bottom);
-        ctx.stroke();
-        ctx.setLineDash([]);
-        ctx.fillStyle = "#172d32";
-        ctx.fillText(
-          String(i + 1) + (ps.length > 1 ? String.fromCharCode(97 + j) : ""),
-          xx - 3,
-          10,
-        );
-      });
-    });
   if (hover) {
     ctx.strokeStyle = "#172d32";
     ctx.beginPath();
@@ -581,7 +526,6 @@ function activate(i, j = 0, preserve = false) {
     }),
   );
   if (!current) return;
-  if (!preserve) selected = -1;
   hover = null;
   hoverLayer.clearLayers();
   $("readout").textContent = "";
@@ -621,10 +565,6 @@ function options(i) {
 }
 $("route").onchange = () => activate(Number($("route").value));
 $("fit").onclick = fit;
-$("wps").onchange = () => {
-  mapDraw();
-  drawProfile();
-};
 $("ends").onchange = mapDraw;
 new ResizeObserver(() => {
   map.invalidateSize();

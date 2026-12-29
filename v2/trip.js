@@ -255,7 +255,7 @@
         if(config.extra[0])parts.unshift(...prepare(extras[0]));
       }
       const start=stages.length;
-      const numbered=parts.map((p,j)=>({...p,stageIndex:start+j,label:"E"+(start+j+1)+" · "+p.label.replace(/^(D?\d+|Extra)\s*[—|·-]\s*/,"")}));
+      const numbered=parts.map((p,j)=>({...p,trailId:i,stageIndex:start+j,label:"E"+(start+j+1)+" · "+p.label.replace(/^(D?\d+|Extra)\s*[—|·-]\s*/,"")}));
       blocks.push({i,start,view:combine(numbered,names[i]),r});
       stages.push(...numbered);
     });
