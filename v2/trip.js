@@ -512,6 +512,41 @@
   const date=i=>dateAt(i).toLocaleDateString("pt-PT",{timeZone:"UTC",weekday:"short",day:"numeric",month:"short"});
   // Look dates up by global stage index, including in an isolated route.
   const dayIndex=new Map();
+  const localClock=new Intl.DateTimeFormat("pt-PT",{timeZone:"Europe/London",hour:"2-digit",minute:"2-digit",hourCycle:"h23"});
+  // Approximate solar coordinates at the event, iterating in UTC minutes.
+  // Standard sunrise/sunset altitude includes refraction and solar semidiameter.
+  function sunMinute(midnight,point,sign){
+    const rad=Math.PI/180,phi=point.lat*rad;
+    let minute=720;
+    for(let n=0;n<4;n++){
+      const days=midnight/dayMs-10957.5+minute/1440;
+      const mean=(280.460+0.9856474*days)*rad;
+      const anomaly=(357.528+0.9856003*days)*rad;
+      const lambda=mean+rad*(1.915*Math.sin(anomaly)+0.020*Math.sin(2*anomaly));
+      const tilt=(23.439-0.0000004*days)*rad;
+      const ra=Math.atan2(Math.cos(tilt)*Math.sin(lambda),Math.cos(lambda));
+      const dec=Math.asin(Math.sin(tilt)*Math.sin(lambda));
+      const eq=Math.atan2(Math.sin(mean-ra),Math.cos(mean-ra))/rad;
+      const cosine=(Math.sin(-0.833*rad)-Math.sin(phi)*Math.sin(dec))/(Math.cos(phi)*Math.cos(dec));
+      if(!(Math.abs(cosine)<=1))return NaN;
+      minute=720-4*(point.lon+eq)+sign*4*Math.acos(cosine)/rad;
+    }
+    return Math.round(minute);
+  }
+  function sunRow(parent,part){
+    const i=dayIndex.get(part.stageIndex);
+    if(i==null||!part.pts?.length)return;
+    const day=dateAt(i).getTime();
+    const rise=sunMinute(day,part.pts[0],-1),set=sunMinute(day,part.pts.at(-1),1);
+    const span=set-rise;
+    if(!(span>0&&span<1440))return;
+    const row=add(parent,"span",undefined,"sunRow");
+    const start=localClock.format(day+rise*60000),end=localClock.format(day+set*60000);
+    const duration=Math.floor(span/60)+" h "+String(span%60).padStart(2,"0")+" min";
+    for(const text of ["↑ "+start,"↓ "+end,duration+" de luz"])add(row,"span",text);
+    row.setAttribute("role","img");
+    row.setAttribute("aria-label","Nascer do sol às "+start+" na partida, pôr do sol às "+end+" na chegada, "+duration+" de luz");
+  }
   function dateLabel(part){
     const i=dayIndex.get(part.stageIndex);
     return i==null?"Sem data · fora do calendário":dateAt(i).toLocaleDateString("pt-PT",{timeZone:"UTC",weekday:"long",day:"numeric",month:"long"});
@@ -540,10 +575,13 @@
   function updateDayLink(){
     const part=current?.stageIndex==null?null:stages[current.stageIndex];
     const back=$("dayLink");
+    back.nextElementSibling?.classList.contains("sunRow")&&back.nextElementSibling.remove();
     back.hidden=!part;
     if(part){
       back.textContent=dateLabel(part)+" · Ver calendário ↑";
       back.onclick=()=>goToDay(part);
+      const slot=document.createDocumentFragment();
+      sunRow(slot,part);back.after(slot);
     }
     markDay(part?.stageIndex);
   }
@@ -559,6 +597,7 @@
     add(card,"div",fmt(p.k,1)+" km · "+(p.complete?"D+ "+fmt(p.up,0)+" m · D− "+fmt(p.down,0)+" m":"Desnível indisponível"),"mapStats");
     const [,estimate,format]=metricsList[4];
     add(card,"div",p.complete?"Tempo estimado · "+format(estimate(p)):"Tempo indisponível");
+    sunRow(card,part);
     const actions=add(card,"div",undefined,"mapActions");
     add(actions,"button","Calendário").onclick=()=>goToDay(part);
     if(current.stageIndex!==index)add(actions,"button","Ver etapa").onclick=()=>{leaveFullScreen();showDay(part)};
@@ -674,6 +713,7 @@
     chart(effortPanel||agenda,dated);
     renderPlans();
 
+    add(agenda,"p","↑ Nascer do sol na partida · ↓ Pôr do sol na chegada. Hora local da Escócia, com horizonte desimpedido.","sunKey");
     const week=add(agenda,"div",undefined,"week");
     dated.forEach(({title,detail,part,flight,rest},i)=>{
       const d=add(week,part?"button":"div",undefined,part?"day":"day extra");
@@ -687,6 +727,7 @@
         dayIndex.set(part.stageIndex,i);
         d.dataset.stage=part.stageIndex;
         add(body,"small",metrics(displayed(part)));
+        sunRow(body,part);
         d.onclick=()=>showDay(part);
       }
     });
