@@ -101,3 +101,28 @@ nav [data-tab="dailyEffort"]{flex:1.2}
 #trailLegend span:before{content:"";width:13px;height:4px;background:var(--trail);border-radius:4px;margin-right:4px}
 .trailDot.compact{width:18px;height:18px;margin:4px;font-size:10px;border-width:1.5px}
 .trailDot.tiny{width:9px;height:9px;margin:8.5px;font-size:0;border-width:1.5px}
+nav:has([data-tab="scenarios"]){display:grid;grid-template-columns:1fr 1fr 1.18fr 1fr}
+@media(max-width:500px){nav:has([data-tab="scenarios"]){grid-template-columns:1fr 1fr;gap:5px}}
+#scenarios,.planTag{overflow-wrap:anywhere}
+.planTag{font-size:13px;margin-top:3px}
+#scenarios h3{margin:16px 0 8px;font-size:16px}
+.planCurrent,.planDetails{padding:12px;border-radius:10px;background:#edf5f2}
+.planDetails{margin-top:10px}
+.planActions{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.planActions button{font-size:14px;min-height:42px;padding:7px 12px}
+.planActions button:first-child{background:#17666d;color:white}
+.planActions [data-action=remove],.planOverflow{color:#943b1e}
+.planTable{width:100%;border-collapse:collapse;font:13px system-ui;font-variant-numeric:tabular-nums;table-layout:fixed}
+.planTable td,.planTable th{padding:6px 2px;text-align:right;border-bottom:1px solid #d5e0dc}
+.planTable th{font-size:12px;color:#51696a}
+.planTable :is(th,td):first-child{width:30%;text-align:left}
+.planTable th:nth-child(3){width:23%}
+.planTable th:nth-child(4){width:12%}
+.planTable button{border:0;background:transparent;padding:3px;min-height:44px;width:100%;white-space:normal;overflow-wrap:anywhere;font-weight:bold;text-align:left;font-size:13px;color:#17666d}
+.planTable tr:has([aria-pressed=true]){background:#e2f1ed;box-shadow:inset 3px 0 #17666d}
+.planTable button[aria-pressed=true]{text-decoration:underline}
+.planTable tbody tr{cursor:pointer}
+.planRoutes{white-space:pre-line}
+.planDialog label{display:block;font-weight:650}
+.planDialog input{display:block;margin-top:12px;padding:10px;width:100%;border:1px solid #99aeaa;border-radius:8px;font-size:16px}
+@media(max-width:375px){.planTable,.planTable button{font-size:12px}.planTable th{font-size:11px}}

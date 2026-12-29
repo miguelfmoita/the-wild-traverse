@@ -19,6 +19,208 @@
   // One local variant per crossing. Keep built-in choices and numbering stable.
   const personalSlot=groups.map(g=>g.length);
   const localOnly=new Set();
+  const cache=new Map();
+  // IndexedDB structured clones keep a saved GPX independent of later imports.
+  // The working copy uses its own slot; opening a scenario never replaces a personal GPX.
+  const snapshotSlot=personalSlot.map(n=>n+1);
+  const planBox=$("scenarios");
+  let planDB,plans=[],planMetrics,selectedPlan="",busy=false;
+  const uid=()=>crypto.randomUUID?.()||Date.now()+"-"+Math.random();
+  function transaction(mode,work){
+    return new Promise((resolve,reject)=>{
+      const tx=planDB.transaction(["meta","data"],mode);
+      tx.oncomplete=()=>resolve(result?.result);
+      tx.onabort=()=>reject(tx.error);
+      let result;
+      try{result=work(tx.objectStore("meta"),tx.objectStore("data"))}
+      catch(e){tx.abort();reject(e)}
+    });
+  }
+  function installGPX(trails){
+    groups.forEach((g,i)=>{
+      const slot=snapshotSlot[i];
+      cache.delete(g[slot]);delete g[slot];
+      if(trails[i])g[slot]={...trails[i],name:"Cenário · "+trails[i].file};
+    });
+  }
+  async function initPlans(){
+    try{
+      planDB=await new Promise((resolve,reject)=>{
+        const req=indexedDB.open("wild-traverse-scenarios",1);
+        req.onupgradeneeded=()=>{
+          req.result.createObjectStore("meta",{keyPath:"id"});
+          req.result.createObjectStore("data");
+        };
+        req.onsuccess=()=>resolve(req.result);
+        req.onerror=()=>reject(req.error);
+      });
+      plans=await transaction("readonly",m=>m.getAll());
+      const working=await transaction("readonly",(m,d)=>d.get("working"));
+      if(working)installGPX(working);
+    }catch{planDB=null}
+  }
+  const copyConfig=()=>JSON.parse(JSON.stringify({
+    pick:config.pick,extra:config.extra,via:config.via,restDates:config.restDates,
+    metric:config.metric??0,smooth:$("smooth").value
+  }));
+  function fingerprint(){
+    const c=copyConfig();
+    delete c.metric;
+    c.pick=c.pick.map((j,i)=>{
+      const r=groups[i][j];
+      return r?.personal?[r.file,r.revision??"original"]:j;
+    });
+    return JSON.stringify(c);
+  }
+  const activePlan=()=>plans.find(p=>p.id===config.planId);
+  function setActive(p){
+    config.planId=p?.id||"";
+    config.planState=p?fingerprint():"";
+    save();
+  }
+  function capture(){
+    const settings=copyConfig();
+    const trails=groups.map((g,i)=>{
+      const r=g[settings.pick[i]];
+      if(!r?.personal)return null;
+      settings.pick[i]=snapshotSlot[i];
+      return r;
+    });
+    return {settings,trails};
+  }
+  function summaryData(){
+    const full=routes[0];
+    return {km:full.k,up:full.up,down:full.down,walk:stages.length,...planMetrics,
+      sections:blocks.map(({i,r,view})=>names[i]+" · "+(r.personal?r.file:r.name)+" · "+view.parts.length+" d"),
+      hikes:blocks.some(b=>b.i===1&&!b.r.personal)?extras.filter((_,j)=>config.extra[j]).map(r=>r.name):[]};
+  }
+  const dayCount=n=>n+(n===1?" dia":" dias");
+  function describePlan(box,p){
+    add(box,"small",p.sections.join("\n"),"planRoutes");
+    if(p.hikes.length)add(box,"small",p.hikes.join(" · "));
+    const rest=p.dates.length?"Descanso a "+p.dates.map(n=>n+5).join(", ")+" de maio":"Sem dias de descanso";
+    add(box,"small",dayCount(p.transit)+" em trânsito · "+rest);
+    if(p.balance<0)add(box,"strong","⚠ Excede o calendário em "+dayCount(-p.balance),"planOverflow");
+  }
+  function nameDialog(action,p){
+    const modal=add(document.body,"dialog",undefined,"previewGPX planDialog");
+    const form=add(modal,"form");
+    const label=add(form,"label",action==="rename"?"Renomear cenário":action==="duplicate"?"Duplicar cenário":"Guardar plano atual");
+    const input=add(label,"input");
+    input.required=true;input.maxLength=60;input.placeholder="Ex. Plano A";
+    input.value=action==="rename"?p.name:action==="duplicate"?p.name.slice(0,51)+" · cópia":"";
+    const note=add(form,"p");
+    const actions=add(form,"div",undefined,"gpxTools");
+    const cancel=add(actions,"button","Cancelar");cancel.type="button";cancel.onclick=()=>modal.close();
+    add(actions,"button","Guardar").type="submit";
+    form.onsubmit=e=>{
+      e.preventDefault();
+      const name=input.value.trim();
+      if(!name||plans.some(x=>(action!=="rename"||x.id!==p.id)&&x.name.toLowerCase()===name.toLowerCase())){
+        note.textContent="Escolhe um nome diferente.";return;
+      }
+      modal.close();perform(action,p,name);
+    };
+    modal.onclose=()=>modal.remove();
+    modal.showModal();input.select();
+  }
+  async function perform(action,p,name){
+    if(busy)return;
+    const dirty=!activePlan()||config.planState!==fingerprint();
+    if(action==="open"&&dirty&&!confirm("Abrir «"+p.name+"»? As alterações não guardadas do plano atual serão substituídas."))return;
+    if(action==="update"&&!confirm("Substituir «"+p.name+"» pelo plano atual, incluindo os GPX selecionados?"))return;
+    if(action==="remove"&&!confirm("Eliminar o cenário «"+p.name+"»? O plano em edição mantém-se."))return;
+    busy=true;
+    const lock=add(document.body,"dialog","A preparar o cenário…","previewGPX");
+    lock.oncancel=e=>e.preventDefault();lock.showModal();
+    let msg="";
+    try{
+      if(action==="open"){
+        const data=await transaction("readonly",(m,d)=>d.get(p.id));
+        if(!data)throw Error();
+        await transaction("readwrite",(m,d)=>d.put(data.trails,"working"));
+        installGPX(data.trails);
+        const {smooth,...settings}=data.settings;
+        Object.assign(config,settings,{smooth});$("smooth").value=smooth;
+        highlight=null;keepOpen=false;setActive(p);rebuild();
+        msg="Cenário aberto · "+p.name;
+      }else if(action==="remove"){
+        await transaction("readwrite",(m,d)=>{m.delete(p.id);d.delete(p.id)});
+        plans=plans.filter(x=>x.id!==p.id);
+        if(config.planId===p.id)setActive(null);
+        selectedPlan="";msg="Cenário eliminado.";
+      }else{
+        const id=["rename","update"].includes(action)?p.id:uid();
+        const fromCurrent=action==="new"||action==="update";
+        const item={...(fromCurrent?summaryData():p),id,name:name||p.name,modified:Date.now()};
+        const data=fromCurrent?capture():action==="duplicate"?await transaction("readonly",(m,d)=>d.get(p.id)):null;
+        if(action==="duplicate"&&!data)throw Error();
+        await transaction("readwrite",(m,d)=>{
+          if(action==="new"||action==="duplicate")m.add(item);else m.put(item);
+          if(data)d.put(data,id);
+        });
+        plans=[item,...plans.filter(x=>x.id!==id)];
+        if(fromCurrent)setActive(item);
+        selectedPlan=id;msg="Guardado · "+item.name;
+      }
+    }catch{msg="Não foi possível concluir a operação. Verifica o armazenamento local."}
+    finally{lock.close();lock.remove();busy=false;renderPlans(msg)}
+  }
+  function renderPlans(message=""){
+    if(!planBox||!planMetrics)return;
+    const active=activePlan();
+    const changed=active&&config.planState!==fingerprint();
+    $("planTag")?.remove();
+    if(active)add($("brief"),"div",active.name+(changed?" · alterações por guardar":""),"planTag").id="planTag";
+    planBox.replaceChildren();
+    add(planBox,"h2","Cenários");
+    if(!planDB){add(planBox,"p","O armazenamento local está indisponível. Abre a app numa janela normal do Safari.");return}
+    const currentInfo=add(planBox,"div",undefined,"planCurrent");
+    add(currentInfo,"strong",active?active.name+(changed?" · alterado":""):"Plano atual");
+    const live=summaryData();
+    add(currentInfo,"small",fmt(live.km,1)+" km · "+live.walk+" d a pé · "+live.transit+" d em trânsito · "+Math.max(0,live.balance)+" d de descanso");
+    if(live.balance<0)add(currentInfo,"small","⚠ Excede o calendário em "+dayCount(-live.balance));
+    const actions=add(currentInfo,"div",undefined,"planActions");
+    add(actions,"button","Guardar como…").onclick=()=>nameDialog("new");
+    if(active)add(actions,"button","Atualizar").onclick=()=>perform("update",active);
+    const status=add(planBox,"p",message);status.setAttribute("role","status");
+    if(plans.length){
+      add(planBox,"h3","Comparar cenários");
+      const table=add(planBox,"table",undefined,"planTable");
+      const header=add(add(table,"thead"),"tr");
+      for(const field of ["Cenário","km","D+ / D−","A pé","Folgas"])add(header,"th",field);
+      const tbody=add(table,"tbody");
+      const chosen=plans.find(x=>x.id===selectedPlan)||active||plans[0];
+      const details=add(planBox,"div",undefined,"planDetails");
+      function choose(item){
+        selectedPlan=item.id;
+        tbody.querySelectorAll("button").forEach((b,j)=>b.setAttribute("aria-pressed",String(plans[j].id===item.id)));
+        details.replaceChildren();
+        add(details,"strong",item.name);
+        describePlan(details,item);
+        const buttons=add(details,"div",undefined,"planActions");
+        for(const [a,label] of [["open","Abrir"],["duplicate","Duplicar"],["rename","Renomear"],["remove","Eliminar"]]){
+          const b=add(buttons,"button",label);b.dataset.action=a;
+          b.onclick=()=>["duplicate","rename"].includes(a)?nameDialog(a,item):perform(a,item);
+        }
+      }
+      for(const item of plans){
+        const row=add(tbody,"tr");
+        const b=add(add(row,"td"),"button",item.name);
+        row.onclick=()=>choose(item);
+        add(row,"td",fmt(item.km,1));
+        const elev=add(row,"td");
+        add(elev,"div",item.up==null?"—":"+"+fmt(item.up,0));
+        add(elev,"div",item.down==null?"—":"−"+fmt(item.down,0));
+        add(row,"td",item.walk);
+        add(row,"td",item.balance<0?"⚠ "+item.balance:item.balance);
+      }
+      choose(chosen);
+      add(planBox,"small","Toca num cenário para ver os detalhes. Desníveis em metros, sem suavização. Valores negativos indicam dias em falta.");
+    }
+    add(planBox,"p","Os cenários e os GPX pessoais incluídos ficam guardados só neste navegador ou app. Limpar os dados do site apaga as cópias locais.");
+  }
+
   function storeGPX(mode,fn){
     return new Promise((resolve,reject)=>{
       const req=indexedDB.open("wild-traverse-personal-gpx",1);
@@ -74,7 +276,7 @@
         if(!confirm("Remover a cópia local de "+previous.file+"? O ficheiro original fica intacto."))return;
         try{await storeGPX("readwrite",s=>s.delete(i))}
         catch{if(!localOnly.has(i)){message.textContent="Não foi possível remover a cópia local.";return}}
-        g.pop();cache.delete(previous);localOnly.delete(i);
+        delete g[slot];cache.delete(previous);localOnly.delete(i);
         if(config.pick[i]===slot)config.pick[i]=0;
         rebuild();
       };
@@ -84,7 +286,7 @@
       update.disabled=true;message.textContent="A ler o GPX…";
       let trail;
       try{
-        trail=parseTrail(await file.text(),file.name);
+        trail=parseTrail(await file.text(),file.name);trail.revision=uid();
         const parts=prepare(trail);
         if(parts.some(p=>!(p.k>0)))throw Error("Há uma etapa sem distância. Verifica o ficheiro.");
         if(!controls.isConnected){cache.delete(trail);return}
@@ -127,6 +329,7 @@
     const saved=await storeGPX("readonly",s=>s.getAll());
     for(const trail of saved)if(groups[trail.slot])groups[trail.slot].push(trail);
   }catch{}
+  await initPlans();
   const key="wild-traverse-preview-2";
   const config={pick:[0,0,0],extra:[false,false],via:{"0-1":1,"1-2":1,"0-2":1}};
   try{Object.assign(config,JSON.parse(localStorage.getItem(key)))}catch{}
@@ -136,7 +339,7 @@
   if(config.pick.every(i=>i<0)) config.pick.fill(0);
   const add=(parent,tag,text,cls)=>{let item=el(tag,text,cls);parent.append(item);return item};
   const save=()=>{try{localStorage.setItem(key,JSON.stringify(config))}catch{}};
-  const cache=new Map();
+
   function prepare(r){
     if(cache.has(r))return cache.get(r);
     const parts=r.st.map((s,i)=>{
@@ -338,6 +541,7 @@
     const excess=tasks.slice(cursor);
     const warning=balance===-1?"Falta 1 dia antes do voo de regresso.":"Faltam "+(-balance)+" dias antes do voo de regresso.";
     const summary=stages.length+" a pé · "+transit+" em trânsito · "+free+" de descanso";
+    planMetrics={transit,balance,dates:[...rests].sort((a,b)=>a-b)};
     const brief=$("brief");brief.replaceChildren();
     add(brief,"span","5 → 23 de maio de 2027 · 19 dias");
     add(brief,"br");add(brief,"b",summary);
@@ -403,6 +607,7 @@
     const effortPanel=$("dailyEffort");
     if(effortPanel)effortPanel.replaceChildren();
     chart(effortPanel||agenda,dated);
+    renderPlans();
 
     const week=add(agenda,"div",undefined,"week");
     dated.forEach(({title,detail,part,flight,rest},i)=>{
@@ -429,6 +634,7 @@
       });
     };
   });
-  $("smooth").addEventListener("change",schedule);
+  if(config.smooth)$("smooth").value=config.smooth;
+  $("smooth").addEventListener("change",()=>{config.smooth=$("smooth").value;schedule();save()});
   rebuild();
 })().catch(err=>{$("brief").textContent="Não foi possível carregar os percursos. Volta a abrir com ligação à Internet.";console.error(err)});
