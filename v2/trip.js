@@ -1,10 +1,11 @@
 "use strict";
 (async function expedition(){
+  const root = new URL("../",document.currentScript.src);
   const names=["Skye Trail","Knoydart","West Highland Way","Ring of Steall","Ben Nevis","Bidean nam Bian"];
   const files=["Skye_Trail_2027_Explorer","Knoydart_2027_Explorer","WHW_2027_Explorer","Scotland_2027_Master_Planner"];
   // Read only the embedded JSON from the existing guides. Never execute guide scripts.
   const pages=await Promise.all(files.map(async f=>{
-    const r=await fetch("../"+f+".html");
+    const r=await fetch(new URL(f+".html",root));
     if(!r.ok) throw Error(f);
     return r.text();
   }));
@@ -122,7 +123,7 @@
         input.onchange=()=>{config.extra[j]=input.checked;rebuild()};
       });
     });
-    add(box,"a","Consultar Mountain Catalogue ↗").href="../Mountain_Catalogue.html";
+    add(box,"a","Consultar Mountain Catalogue ↗").href=new URL("Mountain_Catalogue.html",root);
   }
   const dateAt=i=>new Date(Date.parse(config.start+"T00:00:00Z")+86400000*i);
   const date=(i,long=false)=>dateAt(i).toLocaleDateString("pt-PT",{timeZone:"UTC",day:"numeric",month:long?"long":"short",year:long?"numeric":undefined});

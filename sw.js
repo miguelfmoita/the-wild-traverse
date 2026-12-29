@@ -1,7 +1,7 @@
-const VERSION='1.2.9';
+const VERSION='2.0.0';
 const CACHE='wild-traverse-v'+VERSION;
 const ROUTES=['Scotland_2027_Master_Planner.html','Skye_Trail_2027_Explorer.html','Knoydart_2027_Explorer.html','WHW_2027_Explorer.html','Mountain_Catalogue.html'];
-const ASSETS=['./','./index.html','./manifest.webmanifest','./icon.svg','./segment-analysis.js','./segment-analysis.js?v='+VERSION,...ROUTES.flatMap(p=>['./'+p,'./'+p+'?v='+VERSION])];
+const ASSETS=['./','./index.html','./manifest.webmanifest','./icon.svg','./segment-analysis.js','./v2/','./v2/index.html','./v2/trip.js','./v2/trip.css','./v2/app.js','./v2/segment-analysis.js','./v2/leaflet.js','./v2/leaflet.css',...ROUTES];
 self.addEventListener('install',e=>e.waitUntil((async()=>{const c=await caches.open(CACHE);await c.addAll(ASSETS.map(p=>new Request(new URL(p,self.registration.scope),{cache:'reload'})));await self.skipWaiting()})()));
 self.addEventListener('activate',e=>e.waitUntil((async()=>{await Promise.all((await caches.keys()).filter(k=>k.startsWith('wild-traverse-')&&k!==CACHE).map(k=>caches.delete(k)));await self.clients.claim()})()));
 self.addEventListener('fetch',e=>{if(e.request.method!=='GET'||new URL(e.request.url).origin!==self.location.origin)return;e.respondWith((async()=>{const c=await caches.open(CACHE);try{const r=await fetch(e.request,{cache:'no-cache'});if(r.ok){try{await c.put(e.request,r.clone())}catch{}}if(r.ok||r.status<500)return r;throw Error('Network response unavailable')}catch{const saved=await c.match(e.request);if(saved)return saved;const u=new URL(e.request.url);if(u.pathname===new URL('./',self.registration.scope).pathname||u.pathname===new URL('./index.html',self.registration.scope).pathname)return (await c.match(new URL('./',self.registration.scope)))||Response.error();return (await c.match(e.request,{ignoreSearch:true}))||Response.error()}})())});
