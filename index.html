@@ -134,20 +134,204 @@ body:not(.inPlan)>:is(header,main,footer),body.inPlan #home{display:none!importa
 #modules .edition{font-size:11px;text-align:center;color:#536969;margin:18px 0 0}
 .menuLink{display:inline-flex;align-items:center;min-height:40px;padding:0 12px;color:white;font-size:15px;letter-spacing:0;border:1px solid #ffffff66;border-radius:9px;text-decoration:none}
 @media(max-width:370px){#modules{padding:10px}#modules .entry{gap:8px;padding:14px 9px}#modules .entry b{font-size:15px}}
+</style><style>body:has(#transport:not([hidden])) #home,#transport[hidden]{display:none!important}
+#transport{padding-bottom:calc(24px + env(safe-area-inset-bottom))}
+#transport header>div,.trbody{max-width:680px;margin:auto}
+#transport header{padding-inline:18px}
+#transport header a{color:white;text-decoration:none;font-weight:600;display:inline-block;padding:8px 0 16px}
+#transport header small{float:right;padding-top:10px}
+.trbody{padding:14px;line-height:1.45}
+#transport .trgrid,.trstats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:12px 0}
+#transport .trstats{grid-template-columns:repeat(3,1fr);margin:0 0 14px;gap:6px}
+.trstats div,#transport details{border:1px solid #d5e0dc;background:white;border-radius:13px;padding:12px}
+.trstats div{text-align:center;padding:9px 2px}
+.trstats b{font-size:23px}
+#transport .trbody small,#transport dialog small{display:block;color:#52666b;font-size:13px;line-height:1.45}
+#transport .trstats small{font-size:12px}
+#transport details{margin:10px 0;padding:0 14px}
+#transport summary{font-size:16px;cursor:pointer;padding:14px 0}
+#transport summary small{margin:3px 0 0 19px;font-weight:500}
+#transport details[open] summary{border-bottom:1px solid #dfebe8}
+#transport label{display:block;font:600 12px/1.35 system-ui;color:#405c60;margin:8px 0;min-width:0}
+#transport select,#transport input{display:block;width:100%;min-width:0;min-height:44px;font:400 16px system-ui;color:#17383d;margin-top:5px;padding:7px;box-sizing:border-box}
+#transport .trgrid label{margin:0}
+#transport button{min-height:43px;font-weight:600}
+#transport .trbuy{width:100%;color:#16626a}
+.trmsg:not(:empty){padding:6px 0;color:#15565a;font-size:13px}
+.trleg{padding:10px 0 16px;overflow-wrap:anywhere}
+.trline,.trflags{display:flex;align-items:center;gap:6px}
+.trline strong{font-size:16px;letter-spacing:-.02em}
+#transport .trline button{margin-left:auto;font-size:13px;color:#17666d;border:none}
+.trtime{font-size:19px;display:block;margin:7px 0;font-variant-numeric:tabular-nums}
+.trflags{flex-wrap:wrap;margin:8px 0;font-size:12px;font-weight:600}
+.trflags span{border-radius:5px;padding:4px 7px;background:#faf0db;color:#79501a}
+.trflags span.done{background:#e2f1ed;color:#13595d}
+.trgap{background:#e8f1ef;border-left:3px solid #17666d;padding:7px 10px;color:#194e51;font-size:13px;font-weight:600}
+.trwarning{background:#ffeadf;border-color:#a13812;color:#8f3110}
+.trfoot{font-size:12px;color:#52666b}
+#transport dialog{width:min(420px,96vw);max-height:88dvh;overflow:auto;border:0;border-radius:16px;color:#17383d;padding:18px}
+#transport dialog::backdrop{background:#102e36a1}
+#transport dialog strong{font-size:18px}
+#transport dialog p{margin:4px 0}
 </style></head><body><div id="home"><div id="cover"><div><small>SCOTLAND · MAY 2027</small><h1>The Wild Traverse</h1></div>
-<svg aria-hidden="true" viewBox="0 0 440 65" preserveAspectRatio="none"><path fill="#285156" d="M0 38L42 27 62 30 88 17 130 45 178 24 208 38 274 18 305 31 350 17 370 24 412 9 440 21V65H0Z"/><path fill="#103237" stroke="#cdb681" stroke-width="1.2" d="M-1 48L42 42 61 47 108 30 126 36 151 27 197 47 225 33 244 38 278 20 297 28 334 5 350 18 361 16 389 35 407 32 441 45V67H-1Z"/></svg></div><div id="modules"><a href="#planner" class="entry featured"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 5l7-3 6 3 7-3v17l-7 3-6-3-7 3z M9 2v17 M15 5v17"/></svg><span><b>Planner</b><small>Percursos, mapa e calendário</small></span><i aria-hidden="true">›</i></a><h2>EM PREPARAÇÃO</h2><div class="entry "><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0 M15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/></svg><span><b>Waypoints</b><small>Pontos de interesse por etapa</small></span><em>Em breve</em></div><div class="entry "><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 17V6q0-4 8-4t8 4v11q0 2-2 2H6q-2 0-2-2 M4 12h16 M4 6h16 M7 15h1 M16 15h1 M6 19v3 M18 19v3"/></svg><span><b>Transportes</b><small>Voos, autocarros e ferries</small></span><em>Em breve</em></div><div class="entry "><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 4v16 M22 20v-8q0-3-3-3h-7v6 M2 15h20 M10 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/></svg><span><b>Alojamentos</b><small>Hotéis e hostels reservados</small></span><em>Em breve</em></div><div class="entry "><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2l9 4v6q0 6-9 10-9-4-9-10V6z M12 7v9 M7.5 11.5h9"/></svg><span><b>Emergency</b><small>Contactos, saídas e abrigos</small></span><em>Em breve</em></div><div class="entry "><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 8h16l1 14H3z M8 10V6a4 4 0 1 1 8 0v4"/></svg><span><b>Reabastecimento</b><small>Lojas, comida e água</small></span><em>Em breve</em></div><div class="edition">Uma Vida a Caminhar · V2.7.0</div></div></div>
+<svg aria-hidden="true" viewBox="0 0 440 65" preserveAspectRatio="none"><path fill="#285156" d="M0 38L42 27 62 30 88 17 130 45 178 24 208 38 274 18 305 31 350 17 370 24 412 9 440 21V65H0Z"/><path fill="#103237" stroke="#cdb681" stroke-width="1.2" d="M-1 48L42 42 61 47 108 30 126 36 151 27 197 47 225 33 244 38 278 20 297 28 334 5 350 18 361 16 389 35 407 32 441 45V67H-1Z"/></svg></div><div id="modules"><a href="#planner" class="entry featured"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 5l7-3 6 3 7-3v17l-7 3-6-3-7 3z M9 2v17 M15 5v17"/></svg><span><b>Planner</b><small>Percursos, mapa e calendário</small></span><i aria-hidden="true">›</i></a><h2>EM PREPARAÇÃO</h2><div class="entry "><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0 M15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/></svg><span><b>Waypoints</b><small>Pontos de interesse por etapa</small></span><em>Em breve</em></div><a class="entry" href="#transportes"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 17V6q0-4 8-4t8 4v11q0 2-2 2H6q-2 0-2-2 M4 12h16 M4 6h16 M7 15h1 M16 15h1 M6 19v3 M18 19v3"/></svg><span><b>Transportes</b><small>Voos, ligações e reservas</small></span><i aria-hidden="true">›</i></a><div class="entry "><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 4v16 M22 20v-8q0-3-3-3h-7v6 M2 15h20 M10 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/></svg><span><b>Alojamentos</b><small>Hotéis e hostels reservados</small></span><em>Em breve</em></div><div class="entry "><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2l9 4v6q0 6-9 10-9-4-9-10V6z M12 7v9 M7.5 11.5h9"/></svg><span><b>Emergency</b><small>Contactos, saídas e abrigos</small></span><em>Em breve</em></div><div class="entry "><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 8h16l1 14H3z M8 10V6a4 4 0 1 1 8 0v4"/></svg><span><b>Reabastecimento</b><small>Lojas, comida e água</small></span><em>Em breve</em></div><div class="edition">Uma Vida a Caminhar · V2.8.0</div></div></div>
 
-<header><div class="headbar"><a class="menuLink" href="#menu">‹ Menu</a><span>V2.7.0</span></div>
+<header><div class="headbar"><a class="menuLink" href="#menu">‹ Menu</a><span>V2.8.0</span></div>
 <h1>Planner</h1><div id="brief" role="status">A preparar a viagem…</div></header>
 <main><div hidden><select id="route"></select><button id="saveRoute"></button></div>
 <nav><button data-tab="paths">Percursos</button><button data-tab="agenda">Calendário</button><button data-tab="dailyEffort">Esforço diário</button><button data-tab="scenarios">Cenários</button></nav>
 <section id="paths" class="trip" hidden></section><section id="agenda" class="trip" hidden></section><section id="dailyEffort" class="trip" hidden></section><section id="scenarios" class="trip" hidden></section>
-<div class="scope"><select id="scope" aria-label="Ver no mapa"></select><button id="all">Ver tudo</button></div><div class="route-summary"><h3 id="title"></h3><button hidden id="dayLink"></button><div class="stats" id="stats"></div><p id="description" class="muted"></p></div><div class="layout"><section class="panel" id="navigationPanel"><div class="toolbar map-controls"><button id="fit" class="icon-control" aria-label="Enquadrar percurso" title="Enquadrar percurso"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></svg></button><select id="base" aria-label="Mapa base"><option value="topo">OpenTopoMap</option><option value="esri">Esri Topographic</option><option value="sat">Esri Satellite</option><option value="osm">OpenStreetMap</option></select><button id="immersiveToggle" class="icon-control" type="button" aria-label="Mapa em ecrã inteiro" aria-pressed="false" title="Ecrã inteiro"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5h5v-5"/></svg></button></div><div class="map-ticks"><label><input id="ends" type="checkbox"> Etapas</label><div id="trailLegend"></div></div><div id="map"></div><div id="imProfileControl" hidden><button id="imProfileToggle" type="button" aria-label="Recolher altimetria" aria-expanded="true" title="Mostrar/ocultar altimetria">▾</button></div><div id="imGlass"><div id="profileWrap"><canvas id="profile"></canvas></div><div id="readout" class="muted"></div></div><label class="smoothing">Altimetria<select id="smooth"><option value="0" selected>Original</option><option value="10">10 m</option><option value="25">25 m</option><option value="50">50 m</option><option value="100">100 m</option></select></label><details id="routeDetails"><summary>Descrição <small id="descScope"></small></summary><div id="routeText" aria-live="polite"></div></details></section></div></main><footer>The Wild Traverse · V2.7.0 · Mapas requerem rede. Verifica no terreno os acessos e as condições.</footer><script src="v2/leaflet.js"></script><script src="v2/app.js"></script><script src="v2/segment-analysis.js"></script><script src="v2/trip.js"></script><script>
+<div class="scope"><select id="scope" aria-label="Ver no mapa"></select><button id="all">Ver tudo</button></div><div class="route-summary"><h3 id="title"></h3><button hidden id="dayLink"></button><div class="stats" id="stats"></div><p id="description" class="muted"></p></div><div class="layout"><section class="panel" id="navigationPanel"><div class="toolbar map-controls"><button id="fit" class="icon-control" aria-label="Enquadrar percurso" title="Enquadrar percurso"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></svg></button><select id="base" aria-label="Mapa base"><option value="topo">OpenTopoMap</option><option value="esri">Esri Topographic</option><option value="sat">Esri Satellite</option><option value="osm">OpenStreetMap</option></select><button id="immersiveToggle" class="icon-control" type="button" aria-label="Mapa em ecrã inteiro" aria-pressed="false" title="Ecrã inteiro"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5h5v-5"/></svg></button></div><div class="map-ticks"><label><input id="ends" type="checkbox"> Etapas</label><div id="trailLegend"></div></div><div id="map"></div><div id="imProfileControl" hidden><button id="imProfileToggle" type="button" aria-label="Recolher altimetria" aria-expanded="true" title="Mostrar/ocultar altimetria">▾</button></div><div id="imGlass"><div id="profileWrap"><canvas id="profile"></canvas></div><div id="readout" class="muted"></div></div><label class="smoothing">Altimetria<select id="smooth"><option value="0" selected>Original</option><option value="10">10 m</option><option value="25">25 m</option><option value="50">50 m</option><option value="100">100 m</option></select></label><details id="routeDetails"><summary>Descrição <small id="descScope"></small></summary><div id="routeText" aria-live="polite"></div></details></section></div></main><footer>The Wild Traverse · V2.8.0 · Mapas requerem rede. Verifica no terreno os acessos e as condições.</footer><script src="v2/leaflet.js"></script><script src="v2/app.js"></script><script src="v2/segment-analysis.js"></script><script src="v2/trip.js"></script><script>
 if("serviceWorker" in navigator)navigator.serviceWorker.register("./sw.js",{updateViaCache:"none"}).then(r=>r.update()).catch(()=>{});
+</script><div hidden id="transport"><header><div><a href="#menu">‹ Menu</a><small>MAIO 2027 · V1.0</small><h1>Transportes</h1><p>The Wild Traverse · 5 – 23 de maio</p></div></header><div class="trbody"></div></div><script>(()=>{
+const root=document.getElementById("transport"),key="wild-traverse.transports.v1";
+const bought=false;
+const defs={
+ out:[5,"Paris CDG → Glasgow","easyJet · EZY3124","10:05 10:55","Entrega de bagagem em Paris das 07:05 às 09:05. Horas locais.",'flight'],
+ express:[5,"Glasgow Airport → Buchanan","Airport Express 500","- -","Cerca de 15 min no plano. Reservar tempo para recolher a mochila e comprar gás no centro de Glasgow.",'local'],
+ skye:[5,"Glasgow → Portree","Citylink 915 / 977","15:00 21:45|13:50 -","Buchanan Bus Station → Somerled Square. Confirmar a saída de verão. Alternativas com dormida em Fort William ou Bridge of Orchy."],
+ next:[6,"Glasgow → Portree","Citylink 915 / 977","06:40 13:10|08:50 15:30","Buchanan Bus Station → Somerled Square."],
+ trail:[6,"Portree → Kilmaluag","Stagecoach","06:55 - 57A|09:10 - 57A|10:10 11:09 57C|12:10 - 57A|13:20 - 57C|14:15 15:01 57A|17:15 - 57A","Somerled Square, paragem 2. Confirmar a paragem mais próxima do início do Skye Trail.",'local'],
+ pier:[14,"Broadford → Armadale","Stagecoach","06:55 07:21 152|09:43 10:20 52|16:23 17:00 52","Broadford Post Office → Armadale Pier.",'local'],
+ sea:[14,"Armadale → Mallaig","CalMac","08:10 08:45|09:30 -|11:45 12:30|15:00 -","Travessia a pé como passageiro. Nas notas, a chegada do ferry das 11:45 varia entre 12:15 e 12:30. Usamos a mais tardia.",'',10],
+ isle:[14,"Mallaig → Inverie","Western Isles Cruises","07:30 -|10:15 11:00|14:15 15:00|18:00 -","Confirmar o cais, o limite de embarque e o lugar antes de fechar a ligação."],
+ train:[18,"Glenfinnan → Fort William","ScotRail","06:56 07:29|12:00 12:33|16:00 16:33|19:05 19:38","Chegadas estimadas com 33 min de viagem. Alternativa nas notas, Shiel Buses 500 na A830."],
+ bus:[22,"Bridge of Orchy → Glasgow","Citylink","- -","Junto ao Bridge of Orchy Hotel. Cerca de 2 h 05 até Buchanan Bus Station. Se comprares bilhete combinado, regista o preço só uma vez."],
+ edi:[22,"Glasgow → Edimburgo","Citylink 900","- -","Buchanan Bus Station. Cerca de 1 h 15 a 1 h 30."],
+ rail:[22,"Bridge of Orchy → Glasgow","ScotRail","09:07 -|14:30 -|20:45 -|21:30 -","Cerca de 2 h 30 até Glasgow Queen Street. Verificar a última ligação para Edimburgo."],
+ waverley:[22,"Glasgow → Edimburgo","ScotRail","- -","Queen Street → Edinburgh Waverley. Cerca de 50 min."],
+ airport:[23,"Edimburgo → Aeroporto","Transporte local","- -","Escolher a ligação desde o alojamento até ao aeroporto.",'local'],
+ home:[23,"Edimburgo → Paris CDG","easyJet · EZY3243","14:35 17:30","Entrega de bagagem em Edimburgo das 12:05 às 13:45. Horas locais.",'flight',50]
+};
+const options=id=>defs[id][3].split('|').map(v=>{const [a,b,line]=v.replaceAll('-','').split(' ');return {a,b,line:line||''}});
+const fresh=(id,n=0)=>{const [day,,, , ,type,min]=defs[id],flight=type==='flight';return {...options(id)[n],day,min:min||0,status:flight?(bought?'Comprado':'Voo previsto'):type==='local'?'Compra local':'Por reservar',source:flight?'Confirmado 2027':id==='airport'?'Por definir':'Provisório 2026',cost:'',currency:flight?'EUR':'GBP',note:''}};
+let state={night:'Glasgow',mode:'Autocarro',items:Object.fromEntries(Object.keys(defs).map(id=>[id,fresh(id,({trail:5,pier:1,sea:2,isle:2,train:2})[id])]))};
+let message='';
+try{const data=JSON.parse(localStorage.getItem(key));if(data?.items)state=data}catch{message='Não foi possível ler os dados locais.'}
+const items=state.items;
+const el=(p,tag,txt,cls)=>{let n=document.createElement(tag);if(txt!=null)n.textContent=txt;if(cls)n.className=cls;p.append(n);return n};
+const btn=(p,label,fn,cls)=>{const b=el(p,'button',label,cls);b.type='button';b.onclick=fn;return b};
+const select=(p,caption,opts,value,fn)=>{
+ const label=el(p,'label',caption),s=el(label,'select');opts.forEach(([v,t])=>el(s,'option',t).value=v);s.value=value;s.onchange=()=>fn(s.value);return s
+};
+const choices=list=>list.map(x=>[x,x]);
+const clock=v=>v||'—';
+const pair=x=>clock(x.a)+' → '+clock(x.b)+(x.line?' · '+x.line:'');
+const time=t=>Number(t.slice(0,2))*60+Number(t.slice(-2));
+const duration=m=>(m>=60?Math.floor(m/60)+' h ':'')+(m%60||m===0?m%60+' min':'');
+const locked=id=>items[id].status==='Comprado';
+const plan=()=>['out','express',state.night==='Glasgow'?'next':'skye','trail','pier','sea','isle','train',...(state.mode==='Autocarro'?['bus','edi']:['rail','waverley']),'airport','home'];
+let tab='Itinerário',opened=new Set([5,14]);
+const main=root.querySelector('.trbody');
+function save(msg='Guardado neste dispositivo.'){
+ try{localStorage.setItem(key,JSON.stringify(state));message=msg}catch{message='Alterações apenas nesta sessão. Não foi possível guardar.'}
+ render()
+}
+function adjust(changes,patch={}){
+ const ids=Object.keys(changes);
+ if(ids.some(id=>locked(id))){message='Esta opção altera um bilhete comprado. Edita a reserva primeiro.';render();return}
+ if(ids.some(id=>items[id].source==='Confirmado 2027'||items[id].cost!=='')&&!confirm('Substituir os horários selecionados por opções provisórias de 2026? Os preços e as notas mantêm-se.')){render();return}
+ for(const id of ids)Object.assign(items[id],options(id)[changes[id]],{source:'Provisório 2026'});
+ Object.assign(state,patch);save()
+}
+function edit(id){
+ const x=items[id],d=el(root,'dialog'),f=el(d,'form');el(f,'strong',defs[id][1]);el(f,'p',defs[id][2]);
+ const field=(title,type,val,attrs={})=>{const input=el(el(f,'label',title),'input');Object.assign(input,{type,value:val,...attrs});return input};
+ const day=field('Dia de maio de 2027','number',x.day,{min:5,max:23,required:true,readOnly:defs[id][5]==='flight'});
+ const times=el(f,'div',null,'trgrid'),hour=(name,v)=>{const i=el(el(times,'label',name),'input');i.type='time';i.value=v;return i};
+ const a=hour('Partida',x.a),b=hour('Chegada',x.b);
+ const line=field('Linha ou número alternativo','text',x.line,{maxLength:40});
+ const min=field('Minutos necessários antes da partida','number',x.min,{min:0,max:720,required:true});
+ const source=select(f,'Horário',choices(['Provisório 2026','Confirmado 2027','Por definir']),x.source,()=>{});
+ const status=select(f,'Reserva',choices(['Por reservar','Comprado','Compra local',...(defs[id][5]==='flight'?['Voo previsto']:[])]),x.status,()=>{});
+ const cash=el(f,'div',null,'trgrid'),cost=el(el(cash,'label','Preço'),'input');Object.assign(cost,{type:'number',step:'0.01',min:'0',value:x.cost});
+ const currency=select(cash,'Moeda',choices(['EUR','GBP']),x.currency,()=>{});
+ const note=field('Nota local','text',x.note,{maxLength:300});
+ el(f,'small','Guarda os bilhetes e códigos de reserva fora da app.');
+ const actions=el(f,'div',null,'trgrid');btn(actions,'Cancelar',()=>d.close());el(actions,'button','Guardar','active');
+ f.onsubmit=e=>{e.preventDefault();
+ const chain=plan(),position=chain.indexOf(id);
+ if(items[chain[position-1]]?.day>+day.value||items[chain[position+1]]?.day<+day.value){alert('A data tem de respeitar a ordem das ligações. Ajusta primeiro o troço vizinho.');return}
+ if(a.value&&b.value&&a.value>=b.value){alert('Indica a chegada depois da partida, no mesmo dia.');return}
+ if(source.value==='Confirmado 2027'&&(!a.value||!b.value)){alert('Para confirmar indica as duas horas.');return}
+ Object.assign(x,{day:+day.value,a:a.value,b:b.value,min:+min.value,line:line.value,source:source.value,status:status.value,cost:cost.value,currency:currency.value,note:note.value});opened.add(x.day);d.close();save()};
+ d.onclose=()=>d.remove();d.showModal()
+}
+function connection(p,prev,id){
+ const x=items[id],y=items[prev];let note='Intervalo por calcular',warning=false;
+ if(!y.b&&y.a&&x.a&&time(y.a)>=time(x.a)){note='Incompatível · a ligação seguinte não parte depois da anterior';warning=true}
+ else if(y.b&&x.a){
+ const diff=time(x.a)-time(y.b),net=diff-x.min;
+ note=diff<0?'Incompatível · partida '+duration(-diff)+' antes da chegada':duration(diff)+' de intervalo';
+ if(diff>=0&&x.min)note+=' · '+(net<0?'faltam '+duration(-net):duration(net)+' até ao limite');
+ warning=net<=0;if(net===0)note+=' · sem margem';
+ }else if(x.min&&x.a&&time(x.a)>=x.min){const m=time(x.a)-x.min;note+=' · limite às '+String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0')}
+ el(p,'div',note,warning?'trgap trwarning':'trgap')
+}
+function leg(p,id){
+ const x=items[id],box=el(p,'div',null,'trleg'),top=el(box,'div',null,'trline');
+ el(top,'strong',defs[id][1]);btn(top,'Editar',()=>edit(id));
+ const opts=options(id),index=opts.findIndex(o=>o.a===x.a&&o.b===x.b&&o.line===x.line);
+ el(box,'small',defs[id][2]+(x.line?' · '+x.line:''));
+ if(tab==='Itinerário'&&opts.length>1&&!locked(id)){
+ const list=opts.map((o,i)=>[i,pair(o)]);if(index<0)list.unshift([-1,pair(x)+' · Atual']);
+ select(box,'Horários de referência · 2026',list,index,v=>{if(+v>=0)adjust({[id]:+v})})
+ }else el(box,'b',!x.a&&!x.b?'Hora por definir':pair(x),'trtime');
+ const badges=el(box,'div',null,'trflags');el(badges,'span',x.source,x.source==='Confirmado 2027'?'done':'');el(badges,'span',x.status,locked(id)?'done':'');
+ if(x.cost!=='')el(badges,'b',money(+x.cost,x.currency));
+ if(tab==='Itinerário')el(box,'small',defs[id][4]);
+ if(x.note)el(box,'p',x.note)
+}
+const money=(n,c)=>n.toLocaleString('pt-PT',{style:'currency',currency:c});
+function render(){
+ main.replaceChildren();const ids=plan(),all=ids.map(id=>items[id]),totals=el(main,'div',null,'trstats');
+ for(const [label,value] of [['Comprados',all.filter(x=>x.status==='Comprado').length],['Por reservar',all.filter(x=>x.status==='Por reservar').length],['A confirmar',all.filter(x=>x.source!=='Confirmado 2027').length]]){
+ const cell=el(totals,'div');el(cell,'b',value);el(cell,'small',label)}
+ const tabs=el(main,'div',null,'trgrid');
+ for(const t of ['Itinerário','Reservas'])btn(tabs,t,()=>{tab=t;render()},t===tab?'active':'').setAttribute('aria-pressed',String(t===tab));
+ const msg=el(main,'div',message,'trmsg');msg.setAttribute('role','status');
+ if(['out','home'].every(id=>items[id].status==='Voo previsto'))btn(main,'Marcar os dois voos como comprados',()=>{items.out.status=items.home.status='Comprado';save()},'trbuy');
+ if(tab==='Itinerário'){
+ el(main,'p','Horários de 2026 para planeamento. Confirma as ligações com os operadores para maio de 2027. Todas as horas são locais.');
+ const settings=el(main,'div',null,'trgrid');
+ select(settings,'Noite de 5 maio',choices(['Glasgow','Portree']),state.night,v=>{
+ const old=v==='Glasgow'?'skye':'next';if(locked(old)){message='Edita primeiro a reserva comprada para Portree.';render();return}
+ opened.add(6);adjust({trail:v==='Glasgow'?5:1},{night:v})
+ });
+ select(settings,'Regresso a Edimburgo',choices(['Autocarro','Comboio']),state.mode,v=>{
+ if((state.mode==='Autocarro'?['bus','edi']:['rail','waverley']).some(locked)){message='Edita primeiro a reserva comprada para Edimburgo.';render();return}
+ opened.add(22);state.mode=v;save()
+ });
+ }else{
+ el(main,'h3','Custos do itinerário');
+ for(const c of ['EUR','GBP']){
+ const priced=all.filter(x=>x.currency===c&&x.cost!==''),sum=a=>money(a.reduce((n,x)=>n+Number(x.cost),0),c);
+ el(main,'p',c+' · '+(priced.length?sum(priced)+' no total · '+sum(priced.filter(x=>x.status==='Comprado'))+' pagos':'Sem preços registados'))}
+ el(main,'small',all.filter(x=>x.cost==='').length+' ligações sem preço. Compra local e voos previstos ficam fora da contagem «Por reservar».')
+ }
+ const days=[...new Set(all.map(x=>x.day))].sort((a,b)=>a-b);
+ for(const day of days){
+ const group=ids.filter(id=>items[id].day===day);
+ const card=el(main,'details');card.open=tab==='Reservas'||opened.has(day);
+ card.ontoggle=()=>{if(card.isConnected&&tab==='Itinerário')card.open?opened.add(day):opened.delete(day)};
+ const sum=el(card,'summary');el(sum,'strong',day+' maio · '+new Date(Date.UTC(2027,4,day)).toLocaleDateString('pt-PT',{weekday:'short',timeZone:'UTC'}));
+ el(sum,'small',day===5&&group.at(-1)==='express'?'Paris CDG → Glasgow':defs[group[0]][1].split(' → ')[0]+' → '+defs[group.at(-1)][1].split(' → ')[1]);
+ if(tab==='Itinerário'&&['pier','sea','isle'].every(id=>group.includes(id))){
+ const presets=[[0,0,1],[1,2,2]],match=presets.findIndex(set=>['pier','sea','isle'].every((id,i)=>items[id].source==='Provisório 2026'&&pair(items[id])===pair(options(id)[set[i]])));
+ select(card,'Ligação a Knoydart',[[0,'Madrugada'],[1,'Manhã'],[-1,'Personalizado']],match,v=>{if(+v<0){message='Escolhe os horários em cada troço.';msg.textContent=message;return}const [pier,sea,isle]=presets[v];adjust({pier,sea,isle})})
+ }
+ group.forEach((id,i)=>{if(i&&tab==='Itinerário'&&ids.indexOf(id)===ids.indexOf(group[i-1])+1)connection(card,group[i-1],id);leg(card,id)})
+ }
+ el(main,'p','As alterações ficam neste navegador. O calendário do Planner continua independente.','trfoot');
+}
+render();
+})();
 </script><script>
 (()=>{
 let initial=true;
 function screen(){
+ document.getElementById('transport').hidden=location.hash!=='#transportes';
+ document.getElementById('home').style.display=location.hash==='#transportes'?'none':'';
  const plan=location.hash==='#planner';
  if(!plan && document.body.classList.contains('immersive'))document.getElementById('immersiveToggle').click();
  document.body.classList.toggle('inPlan',plan);
