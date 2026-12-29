@@ -327,7 +327,9 @@
       delete config.after;delete config.rest;
     }
     const rests=new Set(config.restDates.filter(i=>Number.isInteger(i)&&i>=1&&i<=slots).slice(0,free));
-    for(let i=slots;rests.size<free;i--)rests.add(i);
+    const defaults=[];
+    for(let i=slots;rests.size+defaults.length<free;i--)if(!rests.has(i))defaults.unshift(i);
+    defaults.forEach(i=>rests.add(i));
     // Keep chosen dates even when temporarily previewing a longer route.
     const dated=[{title:"Voo de ida",detail:"Dia reservado",flight:true}];
     let cursor=0;
@@ -354,11 +356,11 @@
       for(const t of excess)add(alert,"div",t.title+" · "+t.detail);
     }
 
-    if(transfers.length){
+    {
       const panel=add(agenda,"details",undefined,"connections");
       panel.open=!!excess.length||keepOpen;
-      add(panel,"summary","Transições · "+transit+(transit===1?" dia":" dias"));
-      add(panel,"p","Reserva dias inteiros para mudar de percurso. Escolhe 0 se te deslocares num dia de caminhada.");
+      add(panel,"summary","Transições e descanso");
+      if(transfers.length)add(panel,"p","Reserva dias inteiros para mudar de percurso. Escolhe 0 se te deslocares num dia de caminhada.");
       for(const t of transfers){
         const label=add(panel,"label",t.label,"field");
         const select=add(label,"select");
@@ -369,12 +371,39 @@
           keepOpen=true;schedule();save();
         };
       }
+      const dates=[...rests];
+      const section=add(panel,"div",undefined,"restDates");
+      add(section,"strong",free===1?"1 dia de descanso":free+" dias de descanso");
+      if(!free)add(section,"small","Não há dias livres com o plano atual.");
+      dates.forEach((value,index)=>{
+        const field=add(section,"label","Descanso "+(index+1),"field");
+        const select=add(field,"select");
+        select.id="restDate"+index;
+        for(let i=1;i<=slots;i++){
+          const text=["Dom","Seg","Ter","Qua","Qui","Sex","Sáb"][dateAt(i).getUTCDay()]+" · "+dateAt(i).getUTCDate()+" de maio";
+          const option=add(select,"option",text);
+          option.value=i;
+          option.disabled=i!==value&&rests.has(i);
+        }
+        select.value=value;
+        select.onchange=()=>{
+          const target=Number(select.value);
+          if(!Number.isInteger(target)||target<1||target>slots||rests.has(target)){
+            select.value=value;return;
+          }
+          dates[index]=target;
+          const saved=config.restDates.slice(free).filter(i=>!dates.includes(i));
+          config.restDates=[...dates,...saved];
+          keepOpen=true;schedule();save();
+          $("restDate"+index).focus({preventScroll:true});
+        };
+      });
       panel.ontoggle=()=>{if(panel.isConnected)keepOpen=panel.open};
     }
     const effortPanel=$("dailyEffort");
     if(effortPanel)effortPanel.replaceChildren();
     chart(effortPanel||agenda,dated);
-    if(free)add(agenda,"p","Nos dias de descanso, escolhe outra data para mover a folga. As etapas mantêm a ordem.");
+
     const week=add(agenda,"div",undefined,"week");
     dated.forEach(({title,detail,part,flight,rest},i)=>{
       const d=add(week,part?"button":"div",undefined,part?"day":"day extra");
@@ -383,21 +412,7 @@
       const body=add(d,"span",title);
       if(detail)add(body,"small",detail);
       if(flight)d.classList.add("flight");
-      if(rest){
-        d.classList.add("rest");
-        const move=add(body,"select");
-        move.setAttribute("aria-label","Mover descanso de "+date(i));
-        add(move,"option","Mover para…").value=i;
-        for(let j=1;j<=slots;j++)if(!rests.has(j))add(move,"option",date(j)).value=j;
-        move.onchange=()=>{
-          const target=Number(move.value);
-          rests.delete(i);rests.add(target);
-          config.restDates=[...rests].reverse();
-          schedule();save();
-          const control=$("agenda").querySelectorAll(".day")[target].querySelector("select");
-          control.focus({preventScroll:true});control.scrollIntoView({block:"nearest"});
-        };
-      }
+      if(rest)d.classList.add("rest");
       if(part){
         add(body,"small",metrics(displayed(part)));
         d.onclick=()=>showDay(part);

@@ -53,7 +53,11 @@ main{padding:10px;max-width:1180px}
 #agenda .flight{background:#17383d;color:white}
 #agenda .flight small{color:#edd4a3}
 #agenda .rest{background:#e2f2ed;border:1px dashed #17666d}
-#agenda .rest select{display:block;font-size:14px;padding:6px 3px;margin-top:5px;min-height:40px}
+.connections .restDates{margin:12px 0 3px;padding:10px;background:#edf6f3;border-radius:8px}
+.connections .restDates strong{font-size:14px;color:#17585d}
+.connections .restDates select{width:160px;max-width:100%;font-size:14px;padding:5px}
+.connections .restDates label{flex-wrap:wrap}
+.connections .restDates small{margin-bottom:0}
 .connections{margin:10px 0;padding:9px 12px;border:1px solid #d5e0dc;border-radius:9px}
 .connections summary{font-weight:650;cursor:pointer}
 .connections select{width:98px;flex-shrink:0;min-height:42px}
