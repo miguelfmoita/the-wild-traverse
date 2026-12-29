@@ -501,36 +501,6 @@ function activate(i, j = 0, preserve = false) {
   window.plannerLayers?.activate(master);
   activeKey = i + "/" + j;
 
-  $("stages").hidden = views.length < 3;
-  $("stageCount").textContent =
-    "· " + (j ? current.label + " / " : "") + master.parts.length;
-  $("choices").replaceChildren(
-    ...views.map((v, n) => {
-      const b = el("button", n ? v.label : "Todas as etapas");
-      if (n) {
-        const swatch = el("span");
-        swatch.style.cssText = "display:inline-block;width:1em;height:.65em;border-radius:3px;border:1px solid white;margin-right:.4em;background:" + stageColor(v);
-        b.prepend(swatch);
-      }
-      b.setAttribute("aria-pressed", String(n === j));
-      b.append(
-        el(
-          "small",
-          fmt(v.k) +
-            " km  ·  D+ " +
-            fmt(v.up, 0) +
-            " m  ·  D− " +
-            fmt(v.down, 0) +
-            " m",
-        ),
-      );
-      b.onclick = () => {
-        activate(routes.indexOf(master), n);
-        $("choices").children[n].focus({ preventScroll: true });
-      };
-      return b;
-    }),
-  );
   if (!current) return;
   hover = null;
   hoverLayer.clearLayers();
