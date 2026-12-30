@@ -243,15 +243,34 @@ body:not(.inPlan)>:is(header,main,footer),body.inPlan #home{display:none!importa
 #stays .trstats small{font-size:clamp(10px,3vw,12px)}
 #stays .stayMsg.success{background:#e6f1ed;color:#134e50}
 #stays .stayCard>summary>span:nth-child(2){min-width:0;overflow-wrap:anywhere}
+</style><style>#stays .stayTabs{grid-template-columns:1.15fr .9fr 1.05fr .8fr;gap:5px}
+#stays .stayTabs button{padding-inline:1px;font-size:clamp(12px,3.55vw,14px)}
+.nightRow{margin:9px 0;background:white;border:1px solid #d5e0dc;border-radius:12px;padding:12px}
+.nightTop{display:flex;align-items:baseline;gap:10px}
+.nightTop b{white-space:nowrap;color:#17666d}
+.nightStage{font-weight:600;overflow-wrap:anywhere}
+.nightEdit{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:8px;margin-top:8px}
+#stays .nightEdit label{font-size:12px;margin:0}
+#stays .nightEdit select,#stays .nightEdit input{margin-bottom:0}
+#stays .nightBooked,#stays .nightAlt{width:100%;margin-top:7px;border:0;text-align:left;background:#e6f1ed;color:#14575c}
+#stays .nightAlt{background:#faf0db;color:#775016}
+.rideChecks{gap:4px 12px}
+#stayHint{font-size:12px;color:#52666b}
+#stayHint[hidden]{display:none}
+.bedPin span{position:relative;display:grid;place-items:center;box-sizing:border-box;width:26px;height:26px;background:#ffe4a0;border:2px solid #17383d;border-radius:50%;font:bold 16px system-ui;color:#17383d;box-shadow:0 1px 5px #0004}
+.bedPin.booked span{background:#17383d;color:white;border:2px solid white;border-radius:6px}
+.bedPin i{position:absolute;top:-9px;right:-8px;background:white;color:#17383d;border:1px solid #17383d;border-radius:50%;font:bold 11px/16px system-ui;width:18px;text-align:center}
+.bedPopup strong{display:block;margin-top:6px}
+@media(max-width:390px){.rideChecks{font-size:12px;gap:3px 8px}.rideChecks input{width:16px;height:16px}}
 </style></head><body><div id="home"><div id="cover"><div><small>SCOTLAND · MAY 2027</small><h1>The Wild Traverse</h1></div>
-<svg aria-hidden="true" viewBox="0 0 440 65" preserveAspectRatio="none"><path fill="#285156" d="M0 38L42 27 62 30 88 17 130 45 178 24 208 38 274 18 305 31 350 17 370 24 412 9 440 21V65H0Z"/><path fill="#103237" stroke="#cdb681" stroke-width="1.2" d="M-1 48L42 42 61 47 108 30 126 36 151 27 197 47 225 33 244 38 278 20 297 28 334 5 350 18 361 16 389 35 407 32 441 45V67H-1Z"/></svg></div><div id="modules"><a href="#planner" class="entry featured"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 5l7-3 6 3 7-3v17l-7 3-6-3-7 3z M9 2v17 M15 5v17"/></svg><span><b>Planner</b><small>Percursos, mapa e calendário</small></span><i aria-hidden="true">›</i></a><a class="entry available" href="#transportes"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 17V6q0-4 8-4t8 4v11q0 2-2 2H6q-2 0-2-2 M4 12h16 M4 6h16 M7 15h1 M16 15h1 M6 19v3 M18 19v3"/></svg><span><b>Transportes</b><small>Voos, ligações e reservas</small></span><i aria-hidden="true">›</i></a><a class="entry available" href="#alojamentos"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 4v16 M22 20v-8q0-3-3-3h-7v6 M2 15h20 M10 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/></svg><span><b>Alojamentos</b><small>Reservas, hostels e campismo</small></span><i aria-hidden="true">›</i></a><h2>EM PREPARAÇÃO</h2><div class="entry "><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0 M15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/></svg><span><b>Waypoints</b><small>Pontos de interesse por etapa</small></span><em>Em breve</em></div><div class="entry "><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2l9 4v6q0 6-9 10-9-4-9-10V6z M12 7v9 M7.5 11.5h9"/></svg><span><b>Emergency</b><small>Contactos, saídas e abrigos</small></span><em>Em breve</em></div><div class="entry "><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 8h16l1 14H3z M8 10V6a4 4 0 1 1 8 0v4"/></svg><span><b>Reabastecimento</b><small>Lojas, comida e água</small></span><em>Em breve</em></div><div class="edition">Uma Vida a Caminhar · V2.10.0</div></div></div>
+<svg aria-hidden="true" viewBox="0 0 440 65" preserveAspectRatio="none"><path fill="#285156" d="M0 38L42 27 62 30 88 17 130 45 178 24 208 38 274 18 305 31 350 17 370 24 412 9 440 21V65H0Z"/><path fill="#103237" stroke="#cdb681" stroke-width="1.2" d="M-1 48L42 42 61 47 108 30 126 36 151 27 197 47 225 33 244 38 278 20 297 28 334 5 350 18 361 16 389 35 407 32 441 45V67H-1Z"/></svg></div><div id="modules"><a href="#planner" class="entry featured"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 5l7-3 6 3 7-3v17l-7 3-6-3-7 3z M9 2v17 M15 5v17"/></svg><span><b>Planner</b><small>Percursos, mapa e calendário</small></span><i aria-hidden="true">›</i></a><a class="entry available" href="#transportes"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 17V6q0-4 8-4t8 4v11q0 2-2 2H6q-2 0-2-2 M4 12h16 M4 6h16 M7 15h1 M16 15h1 M6 19v3 M18 19v3"/></svg><span><b>Transportes</b><small>Voos, ligações e reservas</small></span><i aria-hidden="true">›</i></a><a class="entry available" href="#alojamentos"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 4v16 M22 20v-8q0-3-3-3h-7v6 M2 15h20 M10 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/></svg><span><b>Alojamentos</b><small>Reservas, noites e campismo</small></span><i aria-hidden="true">›</i></a><h2>EM PREPARAÇÃO</h2><div class="entry "><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0 M15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/></svg><span><b>Waypoints</b><small>Pontos de interesse por etapa</small></span><em>Em breve</em></div><div class="entry "><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2l9 4v6q0 6-9 10-9-4-9-10V6z M12 7v9 M7.5 11.5h9"/></svg><span><b>Emergency</b><small>Contactos, saídas e abrigos</small></span><em>Em breve</em></div><div class="entry "><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 8h16l1 14H3z M8 10V6a4 4 0 1 1 8 0v4"/></svg><span><b>Reabastecimento</b><small>Lojas, comida e água</small></span><em>Em breve</em></div><div class="edition">Uma Vida a Caminhar · V2.11.0</div></div></div>
 
-<header><div class="headbar"><a class="menuLink" href="#menu">‹ Menu</a><span>V2.10.0</span></div>
+<header><div class="headbar"><a class="menuLink" href="#menu">‹ Menu</a><span>V2.11.0</span></div>
 <h1>Planner</h1><div id="brief" role="status">A preparar a viagem…</div></header>
 <main><div hidden><select id="route"></select><button id="saveRoute"></button></div>
 <nav><button data-tab="paths">Percursos</button><button data-tab="agenda">Calendário</button><button data-tab="dailyEffort">Esforço diário</button><button data-tab="scenarios">Cenários</button></nav>
 <section id="paths" class="trip" hidden></section><section id="agenda" class="trip" hidden></section><section id="dailyEffort" class="trip" hidden></section><section id="scenarios" class="trip" hidden></section>
-<div class="scope"><select id="scope" aria-label="Ver no mapa"></select><button id="all">Ver tudo</button></div><div class="route-summary"><h3 id="title"></h3><button hidden id="dayLink"></button><div class="stats" id="stats"></div><p id="description" class="muted"></p></div><div class="layout"><section class="panel" id="navigationPanel"><div class="toolbar map-controls"><button id="fit" class="icon-control" aria-label="Enquadrar percurso" title="Enquadrar percurso"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></svg></button><select id="base" aria-label="Mapa base"><option value="topo">OpenTopoMap</option><option value="esri">Esri Topographic</option><option value="sat">Esri Satellite</option><option value="osm">OpenStreetMap</option></select><button id="immersiveToggle" class="icon-control" type="button" aria-label="Mapa em ecrã inteiro" aria-pressed="false" title="Ecrã inteiro"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5h5v-5"/></svg></button></div><div class="map-ticks"><div class="rideChecks"><label><input id="ends" type="checkbox"> Etapas</label><label><input id="rideOverlay" type="checkbox"> Transportes</label></div><div id="trailLegend"></div></div><div id="map"></div><div id="imProfileControl" hidden><button id="imProfileToggle" type="button" aria-label="Recolher altimetria" aria-expanded="true" title="Mostrar/ocultar altimetria">▾</button></div><div id="imGlass"><div id="profileWrap"><canvas id="profile"></canvas></div><div id="readout" class="muted"></div></div><label class="smoothing">Altimetria<select id="smooth"><option value="0" selected>Original</option><option value="10">10 m</option><option value="25">25 m</option><option value="50">50 m</option><option value="100">100 m</option></select></label><details id="routeDetails"><summary>Descrição <small id="descScope"></small></summary><div id="routeText" aria-live="polite"></div></details></section></div></main><footer>The Wild Traverse · V2.10.0 · Mapas requerem rede. Verifica no terreno os acessos e as condições.</footer><script src="leaflet.js"></script><script src="app.js"></script><script src="segment-analysis.js"></script><script src="trip.js"></script><div hidden id="transport"><header><div class="headbar"><a class="menuLink" href="#menu">‹ Menu</a><span>MAIO 2027 · V1.2</span></div><h1>Transportes</h1><p>The Wild Traverse · 5 – 23 de maio</p></header><div class="trbody"></div></div><script>(()=>{
+<div class="scope"><select id="scope" aria-label="Ver no mapa"></select><button id="all">Ver tudo</button></div><div class="route-summary"><h3 id="title"></h3><button hidden id="dayLink"></button><div class="stats" id="stats"></div><p id="description" class="muted"></p></div><div class="layout"><section class="panel" id="navigationPanel"><div class="toolbar map-controls"><button id="fit" class="icon-control" aria-label="Enquadrar percurso" title="Enquadrar percurso"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></svg></button><select id="base" aria-label="Mapa base"><option value="topo">OpenTopoMap</option><option value="esri">Esri Topographic</option><option value="sat">Esri Satellite</option><option value="osm">OpenStreetMap</option></select><button id="immersiveToggle" class="icon-control" type="button" aria-label="Mapa em ecrã inteiro" aria-pressed="false" title="Ecrã inteiro"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5h5v-5"/></svg></button></div><div class="map-ticks"><div class="rideChecks"><label><input id="ends" type="checkbox"> Etapas</label><label><input id="rideOverlay" type="checkbox"> Transportes</label><label><input id="staysToggle" type="checkbox"> Alojamentos</label></div><small hidden id="stayHint">Sem reservas ou favoritos. Podes adicioná-los em Alojamentos.</small><div id="trailLegend"></div></div><div id="map"></div><div id="imProfileControl" hidden><button id="imProfileToggle" type="button" aria-label="Recolher altimetria" aria-expanded="true" title="Mostrar/ocultar altimetria">▾</button></div><div id="imGlass"><div id="profileWrap"><canvas id="profile"></canvas></div><div id="readout" class="muted"></div></div><label class="smoothing">Altimetria<select id="smooth"><option value="0" selected>Original</option><option value="10">10 m</option><option value="25">25 m</option><option value="50">50 m</option><option value="100">100 m</option></select></label><details id="routeDetails"><summary>Descrição <small id="descScope"></small></summary><div id="routeText" aria-live="polite"></div></details></section></div></main><footer>The Wild Traverse · V2.11.0 · Mapas requerem rede. Verifica no terreno os acessos e as condições.</footer><script src="leaflet.js"></script><script src="app.js"></script><script src="segment-analysis.js"></script><script src="trip.js"></script><div hidden id="transport"><header><div class="headbar"><a class="menuLink" href="#menu">‹ Menu</a><span>MAIO 2027 · V1.2</span></div><h1>Transportes</h1><p>The Wild Traverse · 5 – 23 de maio</p></header><div class="trbody"></div></div><script>(()=>{
 const root=document.getElementById("transport"),key="wild-traverse.transports.v1";
 const bought=false;
 const defs={
@@ -567,7 +586,7 @@ function render(){
 }
 render();
 })();
-</script><div hidden id="stays"><header><div class="headbar"><a class="menuLink" href="#menu">‹ Menu</a><span>MAIO 2027 · V1.0</span></div><h1>Alojamentos</h1><p>The Wild Traverse · 5 – 23 de maio</p></header><div class="stayBody"></div></div><script>(()=>{
+</script><div hidden id="stays"><header><div class="headbar"><a class="menuLink" href="#menu">‹ Menu</a><span>MAIO 2027 · V1.1</span></div><h1>Alojamentos</h1><p>The Wild Traverse · 5 – 23 de maio</p></header><div class="stayBody"></div></div><script>(()=>{
 'use strict';
  const inventory=[
  ['rev','Glasgow','Revolver Glasgow','H',55.85906,-4.24972,'Carga USB · Cacifos','Virginia Street, Merchant City. Dormitórios e cápsulas.','revolverhotel.co.uk/glasgow/','info@revolverhotel.co.uk'],
@@ -629,6 +648,109 @@ function near(p){
  if(p.area==='Glasgow'||p.area==='Edimburgo')return 'Fora dos trilhos · '+(p.area==='Glasgow'?'ida':'regresso');
  return 'E'+(match.part.stageIndex+1)+' · '+km(match.off)+' do trilho';
 }
+const nightOptions=['Por decidir','Hostel','Campismo','Bivouac','Bothy','Outro'];
+const reserved=b=>b&&['Confirmada','Contingência'].includes(b.status);
+const staysToggle=document.getElementById('staysToggle'),stayLayer=L.layerGroup();
+function drawStayPins(){
+ stayLayer.clearLayers();
+ const msg=document.getElementById('stayHint');
+ msg.hidden=true;
+ if(!staysToggle.checked){stayLayer.remove();return}
+ const selected=inventory.filter(p=>reserved(booking(p.id))||data.favs.includes(p.id));
+ if(!selected.length){msg.hidden=false;return}
+ stayLayer.addTo(map);
+ const groups=[];
+ for(const p of selected){
+  const pt=map.latLngToLayerPoint(p);
+  const close=groups.find(g=>g.pt.distanceTo(pt)<30);
+  if(close)close.places.push(p);else groups.push({pt,places:[p]})
+ }
+ for(const {places} of groups){
+  const booked=places.some(p=>reserved(booking(p.id)));
+  const label=places.map(p=>p.name+' · '+(reserved(booking(p.id))?booking(p.id).status:'Favorito')).join(' / ');
+  const chip=document.createElement('span');
+  chip.textContent=booked?'✓':'★';
+  if(places.length>1)add(chip,'i',places.length);
+  const pin=L.marker(places[0],{title:label,alt:label,zIndexOffset:2000,icon:L.divIcon({className:booked?'bedPin booked':'bedPin',iconSize:[26,26],iconAnchor:[13,30],html:chip})});
+  const box=document.createElement('div');
+  for(const p of places){
+   const b=booking(p.id);
+   add(box,'strong',p.name);
+   add(box,'div',reserved(b)?b.status+' · '+date(b.day)+' → '+date(b.day+b.nights):'Favorito');
+  }
+  pin.bindPopup(box,{offset:[0,-22],className:'bedPopup'}).addTo(stayLayer)
+ }
+}
+staysToggle.onchange=drawStayPins;
+map.on('zoomend',()=>{if(staysToggle.checked)drawStayPins()});
+window.addEventListener('hashchange',()=>{if(location.hash==='#planner')drawStayPins()});
+function nights(){
+ const used=new Map();
+ return Array.from({length:18},(_,i)=>{
+  const day=5+i;
+  const cell=document.querySelector('#agenda time[datetime="2027-05-'+String(day).padStart(2,'0')+'"]')?.parentElement;
+  const part=cell?.dataset.stage!=null?routes[0]?.parts[Number(cell.dataset.stage)]:null;
+  const body=cell?.querySelector('span');
+  let label=part?.label||body?.firstChild?.textContent||'';
+  if(!part&&label==='Transição')label=body.querySelector('small:not(.stayBadge)')?.textContent||label;
+  const end=part?.pts.at(-1);
+  // Identify a night by the stage destination, even when the calendar moves.
+  const base=end?'end:'+part.trailId+':'+end.lat.toFixed(5)+','+end.lon.toFixed(5):cell?.classList.contains('rest')?'rest:'+day:'event:'+label;
+  const count=used.get(base)||0;used.set(base,count+1);
+  const id=base+'#'+count;
+  const records=data.bookings.filter(b=>active(b)&&day>=b.day&&day<b.day+b.nights);
+  const confirmed=records.filter(b=>b.status==='Confirmada');
+  const choice=data.nights?.[id]||{};
+  return {day,cell,part,id,label,choice,records,confirmed,kind:confirmed.length?'Reservada':choice.kind||nightOptions[0]}
+ })
+}
+function renderNights(){
+ const rows=nights();
+ if(!rows[0].cell){add(main,'p','A aguardar o calendário do Planner.');return}
+ let longest=0,run=0;
+ for(const n of rows){run=['Bothy','Bivouac'].includes(n.kind)?run+1:0;longest=Math.max(longest,run)}
+ const totals=main.querySelector('.trstats');totals.replaceChildren();
+ for(const [name,value] of [['Reservadas',rows.filter(n=>n.confirmed.length).length],['Planeadas',rows.filter(n=>!n.confirmed.length&&n.kind!=='Por decidir').length],['Por decidir',rows.filter(n=>n.kind==='Por decidir').length]]){
+  const c=add(totals,'div');add(c,'b',value);add(c,'small',name)
+ }
+ add(main,'h2','18 noites · 5 a 23 de maio');
+ add(main,'p','Maior sequência em autonomia · '+longest+(longest===1?' noite':' noites')+' (bivouac ou bothy)','amenities');
+ add(main,'small','As escolhas seguem o fim de cada etapa. Reservas e noites de descanso mantêm a data. A contingência é uma alternativa.');
+ if(document.querySelector('#agenda .over'))add(main,'p','Há etapas fora do calendário. Confere o Planner.','stayAlert');
+ for(const n of rows){
+  const box=add(main,'div',null,'nightRow');
+  const head=add(box,'div',null,'nightTop');
+  add(head,'b',date(n.day));
+  add(head,'span',n.label,'nightStage');
+  if(n.confirmed.length>1)add(box,'small','Mais de uma reserva confirmada.','stayAlert');
+  for(const b of n.records){
+   const p=find(b.id);
+   button(box,(b.status==='Confirmada'?'✓ ':b.status+' · ')+p.name+' ›',()=>{
+    tab='Reservas';detail=p.id;render();main.querySelector('.stayCard[open]')?.scrollIntoView({block:'center'})
+   },b.status==='Confirmada'?'nightBooked':'nightAlt')
+  }
+  if(n.confirmed.length)continue;
+  const controls=add(box,'div',null,'nightEdit');
+  const kind=select(controls,'Dormida',nightOptions,n.kind,()=>commit(true));
+  const note=add(add(controls,'label','Local ou nota'),'input');
+  note.type='text';note.maxLength=100;note.value=n.choice.note||'';note.placeholder='Opcional';
+  kind.setAttribute('aria-label','Dormida · '+date(n.day));note.setAttribute('aria-label','Local · '+date(n.day));
+  function commit(redraw){
+   data.nights??={};
+   data.nights[n.id]={kind:kind.value,note:note.value.trim()};
+   persistStays();syncCalendar();
+   if(redraw){const y=window.scrollY;render();window.scrollTo(0,y)}
+   else main.querySelector('.stayMsg').textContent=warning
+  }
+  note.oninput=()=>commit(false)
+ }
+ add(main,'small','Escolhas guardadas neste navegador. O dia assinalado é o da entrada. A última noite termina a 23 de maio.')
+}
+function persistStays(){
+ warning='';
+ try{localStorage.setItem(key,JSON.stringify(data))}catch{warning='Sem espaço local. As alterações só ficam nesta sessão.'}
+}
+
 function syncCalendar(){
  document.querySelectorAll('#agenda .stayBadge').forEach(n=>n.remove());
  for(const b of data.bookings.filter(active)){
@@ -637,10 +759,12 @@ function syncCalendar(){
    if(cell)add(cell,'small',(b.status==='Confirmada'?'✓ ':b.status+' · ')+find(b.id).name,'stayBadge')
   }
  }
+ for(const n of nights()){
+  if(n.cell&&!n.confirmed.length&&n.kind!=='Por decidir')add(n.cell.querySelector('span'),'small',n.kind+(n.choice.note?' · '+n.choice.note:''),'stayBadge')
+ }
 }
 function save(){
- warning='';
- try{localStorage.setItem(key,JSON.stringify(data))}catch{warning='Sem espaço local. As alterações só ficam nesta sessão.'}
+ persistStays();
  syncCalendar();render()
 }
 function favorite(parent,p){
@@ -828,8 +952,9 @@ function render(){
   const cell=add(totals,'div');add(cell,'b',data.bookings.filter(b=>b.status===state).length);add(cell,'small',state==='Confirmada'?'Confirmadas':state)
  }
  const tabs=add(main,'div',null,'stayTabs');
- for(const t of ['Reservas','Explorar','Mapa'])button(tabs,t,()=>{tab=t;detail=origin='';render()},t===tab?'active':'').setAttribute('aria-pressed',String(t===tab));
+ for(const t of ['Reservas','Noites','Explorar','Mapa'])button(tabs,t,()=>{tab=t;detail=origin='';render()},t===tab?'active':'').setAttribute('aria-pressed',String(t===tab));
  const msg=add(main,'div',warning,'stayMsg');msg.setAttribute('role','status');
+ if(tab==='Noites'){renderNights();return}
  if(tab==='Reservas'){
   if(!data.bookings.length){
    const empty=add(main,'div',null,'stayEmpty');
