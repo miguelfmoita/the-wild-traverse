@@ -260,6 +260,7 @@ body:not(.inPlan)>:is(header,main,footer),body.inPlan #home{display:none!importa
 #waypoints .leaflet-container a:not(.menuLink){display:inline-block;min-height:0;padding:0 3px;border:none;background:none;font:inherit}
 #waypoints a.leaflet-popup-close-button{font-size:22px!important}
 .wpPin.camp span{background:#8c4618;border-radius:8px;font-size:16px}#waypoints .wpLabel.camp{background:#f9efdf;color:#713d12}
+.wpPin.market span,.wpPin.grocery span,.wpPin.topup span{background:#fff3ce;border:2px solid #17383d;font-size:16px;border-radius:8px}#waypoints .wpLabel.topup{background:#faf0db;color:#775016}
 </style><style>#stays .stayTabs{grid-template-columns:1.15fr .9fr 1.05fr .8fr;gap:5px}
 #stays .stayTabs button{padding-inline:1px;font-size:clamp(12px,3.55vw,14px)}
 .nightRow{margin:9px 0;background:white;border:1px solid #d5e0dc;border-radius:12px;padding:12px}
@@ -280,14 +281,14 @@ body:not(.inPlan)>:is(header,main,footer),body.inPlan #home{display:none!importa
 .bedPopup strong{display:block;margin-top:6px}
 @media(max-width:390px){.rideChecks{font-size:12px;gap:3px 8px}.rideChecks input{width:16px;height:16px}}
 </style></head><body><div id="home"><div id="cover"><div><small>SCOTLAND · MAY 2027</small><h1>The Wild Traverse</h1></div>
-<svg aria-hidden="true" viewBox="0 0 440 65" preserveAspectRatio="none"><path fill="#285156" d="M0 38L42 27 62 30 88 17 130 45 178 24 208 38 274 18 305 31 350 17 370 24 412 9 440 21V65H0Z"/><path fill="#103237" stroke="#cdb681" stroke-width="1.2" d="M-1 48L42 42 61 47 108 30 126 36 151 27 197 47 225 33 244 38 278 20 297 28 334 5 350 18 361 16 389 35 407 32 441 45V67H-1Z"/></svg></div><div id="modules"><a href="#planner" class="entry featured"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 5l7-3 6 3 7-3v17l-7 3-6-3-7 3z M9 2v17 M15 5v17"/></svg><span><b>Planner</b><small>Percursos, mapa e calendário</small></span><i aria-hidden="true">›</i></a><a class="entry available" href="#transportes"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 17V6q0-4 8-4t8 4v11q0 2-2 2H6q-2 0-2-2 M4 12h16 M4 6h16 M7 15h1 M16 15h1 M6 19v3 M18 19v3"/></svg><span><b>Transportes</b><small>Voos, ligações e reservas</small></span><i aria-hidden="true">›</i></a><a class="entry available" href="#alojamentos"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 4v16 M22 20v-8q0-3-3-3h-7v6 M2 15h20 M10 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/></svg><span><b>Alojamentos</b><small>Reservas, noites e campismo</small></span><i aria-hidden="true">›</i></a><a class="entry available" href="#waypoints"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0 M15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/></svg><span><b>Waypoints</b><small>Bothies e parques de campismo</small></span><i aria-hidden="true">›</i></a><h2>EM PREPARAÇÃO</h2><div class="entry "><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2l9 4v6q0 6-9 10-9-4-9-10V6z M12 7v9 M7.5 11.5h9"/></svg><span><b>Emergency</b><small>Contactos, saídas e abrigos</small></span><em>Em breve</em></div><div class="entry "><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 8h16l1 14H3z M8 10V6a4 4 0 1 1 8 0v4"/></svg><span><b>Reabastecimento</b><small>Lojas, comida e água</small></span><em>Em breve</em></div><div class="edition">Uma Vida a Caminhar · V2.13.0</div></div></div>
+<svg aria-hidden="true" viewBox="0 0 440 65" preserveAspectRatio="none"><path fill="#285156" d="M0 38L42 27 62 30 88 17 130 45 178 24 208 38 274 18 305 31 350 17 370 24 412 9 440 21V65H0Z"/><path fill="#103237" stroke="#cdb681" stroke-width="1.2" d="M-1 48L42 42 61 47 108 30 126 36 151 27 197 47 225 33 244 38 278 20 297 28 334 5 350 18 361 16 389 35 407 32 441 45V67H-1Z"/></svg></div><div id="modules"><a href="#planner" class="entry featured"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 5l7-3 6 3 7-3v17l-7 3-6-3-7 3z M9 2v17 M15 5v17"/></svg><span><b>Planner</b><small>Percursos, mapa e calendário</small></span><i aria-hidden="true">›</i></a><a class="entry available" href="#transportes"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 17V6q0-4 8-4t8 4v11q0 2-2 2H6q-2 0-2-2 M4 12h16 M4 6h16 M7 15h1 M16 15h1 M6 19v3 M18 19v3"/></svg><span><b>Transportes</b><small>Voos, ligações e reservas</small></span><i aria-hidden="true">›</i></a><a class="entry available" href="#alojamentos"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 4v16 M22 20v-8q0-3-3-3h-7v6 M2 15h20 M10 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/></svg><span><b>Alojamentos</b><small>Reservas, noites e campismo</small></span><i aria-hidden="true">›</i></a><a class="entry available" href="#waypoints"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0 M15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/></svg><span><b>Waypoints</b><small>Abrigos, campismo e lojas</small></span><i aria-hidden="true">›</i></a><a class="entry available" href="#resupply"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 8h16l1 14H3z M8 10V6a4 4 0 1 1 8 0v4"/></svg><span><b>Reabastecimento</b><small>Supermercados, mercearias e snacks</small></span><i aria-hidden="true">›</i></a><h2>EM PREPARAÇÃO</h2><div class="entry "><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2l9 4v6q0 6-9 10-9-4-9-10V6z M12 7v9 M7.5 11.5h9"/></svg><span><b>Emergency</b><small>Contactos, saídas e abrigos</small></span><em>Em breve</em></div><div class="edition">Uma Vida a Caminhar · V2.14.0</div></div></div>
 
-<header><div class="headbar"><a class="menuLink" href="#menu">‹ Menu</a><span>V2.13.0</span></div>
+<header><div class="headbar"><a class="menuLink" href="#menu">‹ Menu</a><span>V2.14.0</span></div>
 <h1>Planner</h1><div id="brief" role="status">A preparar a viagem…</div></header>
 <main><div hidden><select id="route"></select><button id="saveRoute"></button></div>
 <nav><button data-tab="paths">Percursos</button><button data-tab="agenda">Calendário</button><button data-tab="dailyEffort">Esforço diário</button><button data-tab="scenarios">Cenários</button></nav>
 <section id="paths" class="trip" hidden></section><section id="agenda" class="trip" hidden></section><section id="dailyEffort" class="trip" hidden></section><section id="scenarios" class="trip" hidden></section>
-<div class="scope"><select id="scope" aria-label="Ver no mapa"></select><button id="all">Ver tudo</button></div><div class="route-summary"><h3 id="title"></h3><button hidden id="dayLink"></button><div class="stats" id="stats"></div><p id="description" class="muted"></p></div><div class="layout"><section class="panel" id="navigationPanel"><div class="toolbar map-controls"><button id="fit" class="icon-control" aria-label="Enquadrar percurso" title="Enquadrar percurso"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></svg></button><select id="base" aria-label="Mapa base"><option value="topo">OpenTopoMap</option><option value="esri">Esri Topographic</option><option value="sat">Esri Satellite</option><option value="osm">OpenStreetMap</option></select><button id="immersiveToggle" class="icon-control" type="button" aria-label="Mapa em ecrã inteiro" aria-pressed="false" title="Ecrã inteiro"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5h5v-5"/></svg></button></div><div class="map-ticks"><div class="rideChecks"><label><input id="ends" type="checkbox"> Etapas</label><label><input id="rideOverlay" type="checkbox"> Transportes</label><label><input id="staysToggle" type="checkbox"> Alojamentos</label><label><input id="wpToggle" type="checkbox"> Waypoints ★</label></div><small hidden id="wpHint">Marca uma estrela na secção Waypoints para veres os favoritos aqui.</small><small hidden id="stayHint">Sem reservas ou favoritos. Podes adicioná-los em Alojamentos.</small><div id="trailLegend"></div></div><div id="map"></div><div id="imProfileControl" hidden><button id="imProfileToggle" type="button" aria-label="Recolher altimetria" aria-expanded="true" title="Mostrar/ocultar altimetria">▾</button></div><div id="imGlass"><div id="profileWrap"><canvas id="profile"></canvas></div><div id="readout" class="muted"></div></div><label class="smoothing">Altimetria<select id="smooth"><option value="0" selected>Original</option><option value="10">10 m</option><option value="25">25 m</option><option value="50">50 m</option><option value="100">100 m</option></select></label><details id="routeDetails"><summary>Descrição <small id="descScope"></small></summary><div id="routeText" aria-live="polite"></div></details></section></div></main><footer>The Wild Traverse · V2.13.0 · Mapas requerem rede. Verifica no terreno os acessos e as condições.</footer><script src="leaflet.js"></script><script src="app.js"></script><script src="segment-analysis.js"></script><script src="trip.js"></script><div hidden id="transport"><header><div class="headbar"><a class="menuLink" href="#menu">‹ Menu</a><span>MAIO 2027 · V1.2</span></div><h1>Transportes</h1><p>The Wild Traverse · 5 – 23 de maio</p></header><div class="trbody"></div></div><script>(()=>{
+<div class="scope"><select id="scope" aria-label="Ver no mapa"></select><button id="all">Ver tudo</button></div><div class="route-summary"><h3 id="title"></h3><button hidden id="dayLink"></button><div class="stats" id="stats"></div><p id="description" class="muted"></p></div><div class="layout"><section class="panel" id="navigationPanel"><div class="toolbar map-controls"><button id="fit" class="icon-control" aria-label="Enquadrar percurso" title="Enquadrar percurso"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></svg></button><select id="base" aria-label="Mapa base"><option value="topo">OpenTopoMap</option><option value="esri">Esri Topographic</option><option value="sat">Esri Satellite</option><option value="osm">OpenStreetMap</option></select><button id="immersiveToggle" class="icon-control" type="button" aria-label="Mapa em ecrã inteiro" aria-pressed="false" title="Ecrã inteiro"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5h5v-5"/></svg></button></div><div class="map-ticks"><div class="rideChecks"><label><input id="ends" type="checkbox"> Etapas</label><label><input id="rideOverlay" type="checkbox"> Transportes</label><label><input id="staysToggle" type="checkbox"> Alojamentos</label><label><input id="wpToggle" type="checkbox"> Waypoints ★</label></div><small hidden id="wpHint">Marca uma estrela na secção Waypoints para veres os favoritos aqui.</small><small hidden id="stayHint">Sem reservas ou favoritos. Podes adicioná-los em Alojamentos.</small><div id="trailLegend"></div></div><div id="map"></div><div id="imProfileControl" hidden><button id="imProfileToggle" type="button" aria-label="Recolher altimetria" aria-expanded="true" title="Mostrar/ocultar altimetria">▾</button></div><div id="imGlass"><div id="profileWrap"><canvas id="profile"></canvas></div><div id="readout" class="muted"></div></div><label class="smoothing">Altimetria<select id="smooth"><option value="0" selected>Original</option><option value="10">10 m</option><option value="25">25 m</option><option value="50">50 m</option><option value="100">100 m</option></select></label><details id="routeDetails"><summary>Descrição <small id="descScope"></small></summary><div id="routeText" aria-live="polite"></div></details></section></div></main><footer>The Wild Traverse · V2.14.0 · Mapas requerem rede. Verifica no terreno os acessos e as condições.</footer><script src="leaflet.js"></script><script src="app.js"></script><script src="segment-analysis.js"></script><script src="trip.js"></script><div hidden id="transport"><header><div class="headbar"><a class="menuLink" href="#menu">‹ Menu</a><span>MAIO 2027 · V1.2</span></div><h1>Transportes</h1><p>The Wild Traverse · 5 – 23 de maio</p></header><div class="trbody"></div></div><script>(()=>{
 const root=document.getElementById("transport"),key="wild-traverse.transports.v1";
 const bought=false;
 const defs={
@@ -1006,12 +1007,12 @@ new MutationObserver(()=>{syncCalendar();if(!host.hidden)render()}).observe(agen
 function show(){host.hidden=location.hash!=='#alojamentos';render()}
 window.addEventListener('hashchange',show);syncCalendar();show();
 })();
-</script><div id="waypoints" hidden><header><div class="headbar"><a class="menuLink" href="#menu">‹ Menu</a><span>MAIO 2027 · V1.1</span></div><h1>Waypoints</h1><p>The Wild Traverse · Bothies e campismo</p></header>
+</script><div id="waypoints" hidden><header><div class="headbar"><a class="menuLink" href="#menu">‹ Menu</a><span>MAIO 2027 · V1.2</span></div><h1>Waypoints</h1><p>The Wild Traverse · Abrigos, campismo e reabastecimento</p></header>
 <div class="stayBody">
 <div class="wpTabs"><button>Explorar</button><button>Mapa</button></div>
-<div class="stayGrid"><select aria-label="Trilho" id="wpTrail"><option value="">Todos os trilhos</option><option value="0">Skye Trail</option><option value="1">Knoydart</option><option value="2">West Highland Way</option></select><select id="wpPick" aria-label="Categoria de waypoints"><option value="fav">★ Favoritos</option><option value="" selected>Bothies</option><option value="camp">Campsites</option></select></div>
+<div class="stayGrid"><select aria-label="Trilho" id="wpTrail"><option value="">Todos os trilhos</option><option value="0">Skye Trail</option><option value="1">Knoydart</option><option value="2">West Highland Way</option><option value="3">Transição · Ferries</option></select><select id="wpPick" aria-label="Categoria de waypoints"><option value="fav">★ Favoritos</option><option value="" selected>Bothies</option><option value="camp">Campsites</option><option value="resupply">Resupply</option></select></div>
 <div id="wpWarning" role="status"></div><div id="wpContent"></div>
-<p class="stayMuted">Dados revistos a 30 dez. 2026. A distância ao traçado é em linha reta. Confirma acessos e avisos antes da viagem. Leva uma alternativa para dormir.</p>
+<p class="stayMuted">Dados revistos a 31 dez. 2026. A distância ao traçado é em linha reta. Confirma acessos e avisos antes da viagem. Leva uma alternativa para dormir.</p>
 </div></div>
 <script>
 (()=>{
@@ -1025,7 +1026,10 @@ const camps=wildStayCatalogue.filter(p=>p.type==='C'&&campInfo[p.id]).map(p=>({
  ...p,kind:'camp',trail:campInfo[p.id][0],booking:campInfo[p.id][1],
  desc:p.note,url:'https://'+p.url
 }));
-const points=[...huts,...camps];
+const shops=[{"name": "Co-op · Portree, Bank Street", "id": "REA-01", "kind": "market", "desc": "Loja central em Bank Street. O percurso passa perto da loja no início da etapa que sai de Portree.", "lat": 57.41288, "lon": -6.19229, "trail": 0, "url": "https://www.coop.co.uk/store-finder/IV51-9DA/bank-street"}, {"name": "Co-op · Portree, Woodlands Road", "id": "REA-02", "kind": "market", "desc": "Segunda opção em Portree, na zona de Woodpark Road. Confirma o acesso pedonal antes de sair do trilho.", "lat": 57.41736, "lon": -6.21009, "trail": 0, "url": "https://www.coop.co.uk/store-finder/IV51-9HQ/woodpark-road"}, {"name": "Sligachan · receção do parque", "id": "REA-03", "kind": "topup", "desc": "Na receção do parque de campismo. Bebidas, barras de cereais e outros snacks. Oferta sazonal.", "lat": 57.29142, "lon": -6.176965, "trail": 0, "url": "https://www.glensligachan.com/sligachan-campsite/"}, {"name": "Co-op · Broadford", "id": "REA-04", "kind": "market", "desc": "Supermercado na Main Street. Uma oportunidade para comprar provisões antes dos ferries para Knoydart.", "lat": 57.2415, "lon": -5.90725, "trail": 0, "url": "https://www.coop.co.uk/store-finder/IV49-9AE/main-street"}, {"name": "Armadale Stores", "id": "REA-05", "kind": "grocery", "desc": "Mercearia com pão, fruta e legumes. Confirma o tempo de ida e volta à loja antes do ferry para Mallaig.", "lat": 57.06543404840995, "lon": -5.900284353359049, "trail": 3, "url": "https://www.isleofskye.com/attractions/shops/armadale-stores"}, {"name": "Co-op · Mallaig", "id": "REA-06", "kind": "market", "desc": "Supermercado junto ao porto, em Station Road. Confirma a hora de embarque para Inverie antes de sair do cais.", "lat": 57.00611, "lon": -5.82862, "trail": 3, "url": "https://www.coop.co.uk/store-finder/PH41-4PY/station-road"}, {"name": "Knoydart Shop · Inverie", "id": "REA-07", "kind": "grocery", "desc": "Loja comunitária de Inverie com mercearia, pão, fruta e legumes. Última loja identificada antes da travessia até Glenfinnan. Confirma o horário antes de embarcar em Mallaig.", "lat": 57.03733530240377, "lon": -5.682502892368058, "trail": 1, "url": "https://www.visitknoydart.co.uk/food"}, {"name": "Morrisons · Fort William", "id": "REA-08", "kind": "market", "desc": "Supermercado junto à estação de Fort William. Opção para preparar o início da West Highland Way.", "lat": 56.82128, "lon": -5.10492, "trail": 2, "url": "https://www.morrisons.com/storefinder/178/fort-william/"}, {"name": "Lidl · Fort William", "id": "REA-09", "kind": "market", "desc": "Supermercado em Camanachd Crescent, perto do início da West Highland Way.", "lat": 56.82196, "lon": -5.10114, "trail": 2, "url": "https://www.lidl.co.uk/s/en-GB/store-finder/fort-william/camanachd-crescent/"}, {"name": "Glen Nevis · loja do parque", "id": "REA-10", "kind": "topup", "desc": "Loja sazonal do parque com pão, leite, conservas e alimentos secos. Confirma a ligação pedonal entre o percurso e o parque.", "lat": 56.80442, "lon": -5.07481, "trail": 2, "url": "https://www.glen-nevis.co.uk/camping-pods"}, {"name": "Co-op · Kinlochleven", "id": "REA-11", "kind": "market", "desc": "Supermercado em Leven Road. Último supermercado identificado no sentido de Bridge of Orchy.", "lat": 56.71304, "lon": -4.96425, "trail": 2, "url": "https://www.coop.co.uk/store-finder/PH50-4RW/leven-road"}, {"name": "Inveroran · loja do hotel", "id": "REA-12", "kind": "topup", "desc": "Loja do hotel com bebidas, snacks e artigos para caminhantes. Confirma o horário antes de contar com a loja.", "lat": 56.53291, "lon": -4.80742, "trail": 2, "url": "https://www.inveroran.com/"}];
+const points=[...huts,...camps,...shops];
+const symbols={market:'🛒',grocery:'🛍',topup:'🍫',camp:'▲',estate:'?',mba:'⌂'};
+const category=p=>p.kind==='camp'?'camp':p.id.startsWith('REA-')?'resupply':'';
 const badge=p=>p.kind==='camp'?p.booking:labels[p.kind];
 const $=id=>document.getElementById(id),root=$('waypoints'),body=$('wpContent'),tabs=[...root.querySelectorAll('.wpTabs button')],trail=$('wpTrail'),pick=$('wpPick'),toggle=$('wpToggle'),layer=L.layerGroup(),key='wild-traverse.wp.favourites.1';
 const add=(p,t,s,c)=>{const a=document.createElement(t);if(s!=null)a.textContent=s;if(c)a.className=c;p.append(a);return a};
@@ -1035,7 +1039,7 @@ const select=(p,title,vals,value,change)=>{const l=add(p,'label',title),s=add(l,
 
 const fav=new Set();
 try{for(const id of JSON.parse(localStorage.getItem(key)||'[]'))if(points.some(p=>p.id===id))fav.add(id)}catch{}
-const labels={mba:'MBA',estate:'Glenfinnan Estate · confirmar acesso'};
+const labels={market:'Supermercado',grocery:'Mercearia',topup:'Complemento',mba:'MBA',estate:'Glenfinnan Estate · confirmar acesso'};
 const fmt=m=>m<1000?Math.round(m)+' m':(m/1000).toLocaleString('pt-PT',{maximumFractionDigits:2})+' km';
 let page=0,localMap,base='osm',expanded='',last=0;
 function recalc(){
@@ -1051,6 +1055,7 @@ function recalc(){
  }
 }
 function info(p){
+ if(p.trail===3)return p.id==='REA-05'?'Armadale · antes do ferry':'Mallaig · entre ferries';
  const h=p.hit;
  if(!h)return 'Trilho fora do plano';
  if(h.off>500)return 'Fora do traçado · '+fmt(h.off)+' em linha reta';
@@ -1058,8 +1063,8 @@ function info(p){
 }
 function pin(p,target,planner){
  const box=document.createElement('div');add(box,'strong',p.name);add(box,'p',badge(p));add(box,'p',info(p));
- button(box,'Ver ficha',()=>{expanded=p.id;if(planner){trail.value='';pick.value=p.kind==='camp'?'camp':''}page=0;if(planner){map.closePopup();location.hash='#waypoints'}else render()});
- const el=document.createElement('span');el.textContent=p.kind==='camp'?'▲':p.kind==='estate'?'?':'⌂';
+ button(box,'Ver ficha',()=>{expanded=p.id;if(planner){trail.value='';pick.value=category(p)}page=0;if(planner){map.closePopup();location.hash='#waypoints'}else render()});
+ const el=document.createElement('span');el.textContent=symbols[p.kind];
  return L.marker(p,{title:p.name+' · '+badge(p),alt:p.name,icon:L.divIcon({className:'wpPin '+p.kind,html:el,iconSize:[30,30],iconAnchor:[15,39]}),zIndexOffset:2400}).bindPopup(box,{offset:[0,-30]}).addTo(target)
 }
 function overlay(){
@@ -1074,7 +1079,7 @@ function favorite(p,btn){
 }
 function card(p){
  const row=add(body,'div',null,'wpRow'),d=add(row,'details',null,'stayCard'),s=add(d,'summary'),a=add(s,'span');
- add(a,'small',['Skye Trail','Knoydart','West Highland Way'][p.trail]+(p.area?' · '+p.area:''));add(a,'strong',p.name);add(a,'small',info(p));
+ add(a,'small',['Skye Trail','Knoydart','West Highland Way','Skye → Knoydart'][p.trail]+(p.area?' · '+p.area:''));add(a,'strong',p.name);add(a,'small',info(p));
  add(a,'small',badge(p),'wpLabel '+p.kind);
  const star=button(row,'',()=>{if(fav.has(p.id))fav.delete(p.id);else fav.add(p.id);
  try{localStorage.setItem(key,JSON.stringify([...fav]))}catch{$('wpWarning').textContent='Favoritos disponíveis apenas nesta sessão.'}
@@ -1082,11 +1087,12 @@ function card(p){
  const panel=add(d,'div',null,'stayInfo');add(panel,'p',p.desc);
  if(p.services)add(panel,'p',p.services,'amenities');
  if(p.hit)add(panel,'small','Etapa mais próxima · '+p.hit.part.label);
+ if(category(p)==='resupply')add(panel,'small','Horários de maio de 2027 por confirmar. Consulta a fonte antes da viagem.');
  add(panel,'p',p.lat+'°, '+p.lon+'°','stayMuted');
  const actions=add(panel,'div',null,'stayActions');
  button(actions,'Ver no mapa',()=>{page=1;render(p)});
  link(actions,'Google Maps','https://www.google.com/maps/search/?api=1&query='+p.lat+','+p.lon);
- link(actions,p.kind==='mba'?'Ficha MBA':p.kind==='estate'?'Field Atlas':'Site oficial',p.url);
+ link(actions,category(p)==='resupply'?'Loja e horários':p.kind==='mba'?'Ficha MBA':p.kind==='estate'?'Field Atlas':'Site oficial',p.url);
  if(expanded===p.id){d.open=true;expanded='';requestAnimationFrame(()=>row.scrollIntoView({block:'center'}))}
 }
 function showMap(list,focus){
@@ -1101,7 +1107,7 @@ function showMap(list,focus){
  }
  if(focus)m.setView(focus,16);else frame();
  for(const p of list){const marker=pin(p,m,false);if(p===focus)marker.openPopup()}
- add(body,'p',[list.some(p=>p.kind==='mba')?'⌂ MBA':'',list.some(p=>p.kind==='estate')?'? Confirmar acesso':'',list.some(p=>p.kind==='camp')?'▲ Campismo':''].filter(Boolean).join(' · '),'stayMuted');
+ add(body,'p',[...new Set(list.map(p=>p.kind))].map(k=>symbols[k]+' '+(k==='camp'?'Campismo':labels[k])).join(' · '),'stayMuted');
  if(focus)requestAnimationFrame(()=>bar.scrollIntoView({block:'start'}))
 }
 function render(focus){
@@ -1109,9 +1115,12 @@ function render(focus){
  body.replaceChildren();if(root.hidden)return;
  recalc();
  tabs.forEach((b,i)=>{b.classList.toggle('active',i===page);b.setAttribute('aria-pressed',String(i===page))});
- const source=pick.value==='fav'?points.filter(p=>fav.has(p.id)):pick.value==='camp'?camps:huts;
+ const transit=trail.querySelector('option[value="3"]');
+ transit.hidden=!['fav','resupply'].includes(pick.value);
+ if(transit.hidden&&trail.value==='3')trail.value='';
+ const source=pick.value==='fav'?points.filter(p=>fav.has(p.id)):pick.value==='resupply'?shops:pick.value==='camp'?camps:huts;
  const list=source.filter(p=>!trail.value||p.trail===Number(trail.value));
- const noun=pick.value==='fav'?'favoritos':pick.value==='camp'?'parques':'bothies';
+ const noun=pick.value==='fav'?'favoritos':pick.value==='resupply'?'lojas':pick.value==='camp'?'parques':'bothies';
  add(body,'p',list.length+' de '+source.length+' '+noun+' · '+fav.size+' ★','stayMuted');
  if(!list.length){add(body,'p',pick.value==='fav'?'Sem favoritos nesta seleção. Usa a estrela nas fichas para os guardar.':'Sem registos para este trilho nesta categoria.','stayEmpty');return}
  if(page===1)return showMap(list,focus);
@@ -1119,7 +1128,10 @@ function render(focus){
 }
 tabs.forEach((b,i)=>b.onclick=()=>{page=i;render()});
 trail.onchange=pick.onchange=()=>render();
-function show(){root.hidden=location.hash!=='#waypoints';recalc();overlay();render()}
+function show(){
+ const direct=location.hash==='#resupply';
+ if(direct&&root.hidden){page=0;trail.value='';pick.value='resupply';expanded=''}
+ root.hidden=!direct&&location.hash!=='#waypoints';recalc();overlay();render()}
 window.addEventListener('hashchange',show);show();
 new MutationObserver(()=>{if(last!==routes[0])show()}).observe($('agenda'),{childList:true});
 })();
@@ -1129,7 +1141,7 @@ new MutationObserver(()=>{if(last!==routes[0])show()}).observe($('agenda'),{chil
 let initial=true;
 function screen(){
  document.getElementById('transport').hidden=location.hash!=='#transportes';
- document.getElementById('home').style.display=['#transportes','#alojamentos','#waypoints'].includes(location.hash)?'none':'';
+ document.getElementById('home').style.display=['#transportes','#alojamentos','#waypoints','#resupply'].includes(location.hash)?'none':'';
  const plan=location.hash==='#planner';
  if(!plan && document.body.classList.contains('immersive'))document.getElementById('immersiveToggle').click();
  document.body.classList.toggle('inPlan',plan);
