@@ -2,20 +2,42 @@
 (async function expedition(){
   const root = new URL("../",document.currentScript.src);
   const names=["Skye Trail","Knoydart","West Highland Way"];
-  const files=["Skye_Trail_2027_Explorer","Knoydart_2027_Explorer","WHW_2027_Explorer"];
-  // Read only the embedded JSON from the existing guides. Never execute guide scripts.
-  const pages=await Promise.all(files.map(async f=>{
-    const r=await fetch(new URL(f+".html",root));
-    if(!r.ok) throw Error(f);
-    return r.text();
-  }));
-  function extract(i,key="DATA"){
-    const raw=pages[i].split("const "+key+"=")[1];
-    return JSON.parse(raw.slice(0,raw.search(/;\s*const /)));
+  const {groups:sets,extras:walks,day6}=window.WTRoutes;
+  async function loadRoute({file,name,notes=[]}){
+    let xml=window.WTBundle?.[file];
+    if(!xml){
+      const res=await fetch(new URL("data/tracks/"+file,root),{cache:"no-cache"});
+      if(!res.ok)throw Error(file);
+      xml=await res.text();
+    }
+    const route=parseTrail(xml,file);
+    let hash=2166136261;
+    for(let i=0;i<xml.length;i++)hash=Math.imul(hash^xml.charCodeAt(i),16777619);
+    route.revision=(hash>>>0).toString(16);
+    route.personal=false;
+    route.name=name;
+    route.st.forEach(({name,segments},i)=>{
+      if(!segments.some(s=>s.some(p=>p[0]!==s[0][0]||p[1]!==s[0][1])))throw Error(file);
+      if(!route.info[i][1]&&notes[i]?.[0]===name)route.info[i]=notes[i];
+    });
+    return route;
   }
-  const extras=[extract(1,"EXTRA"),extract(1,"HORSE")];
-  const groups=[extract(0),extract(1),extract(2)];
-  pages.length=0;
+  const [groups,extras,alt]=await Promise.all([
+    Promise.all(sets.map(group=>Promise.all(group.map(loadRoute)))),
+    Promise.all(walks.map(loadRoute)),
+    loadRoute({file:day6,name:"Loch na Creitheach"}).catch(()=>null)
+  ]);
+  const main=groups[0][0];
+  const ends=s=>[s.segments[0][0],s.segments.at(-1).at(-1)];
+  let valley=null;
+  if(alt?.st.length===1 && main.st[5] && ends(alt.st[0]).every(([lat,lon],i)=>{
+    const [a,b]=ends(main.st[5])[i];
+    return dist({lat,lon},{lat:a,lon:b})<0.05;
+  })){
+    valley={...main,name:main.name+" · D6 pelo vale",file:day6,revision:main.revision+"/"+alt.revision,st:main.st.slice(),info:main.info.slice()};
+    valley.st[5]=alt.st[0];
+    valley.info[5]=alt.info[0];
+  }
   // One local variant per crossing. Keep built-in choices and numbering stable.
   const personalSlot=groups.map(g=>g.length);
   const localOnly=new Set();
@@ -68,7 +90,7 @@
     delete c.metric;
     c.pick=c.pick.map((j,i)=>{
       const r=groups[i][j];
-      return r?.personal?[r.file,r.revision??"original"]:j;
+      return r ? [r.file,r.revision??"original"] : j;
     });
     return JSON.stringify(c);
   }
@@ -90,12 +112,16 @@
   }
   function summaryData(){
     const full=routes[0];
-    return {km:full.k,up:full.up,down:full.down,walk:stages.length,...planMetrics,
+    return {routeVersions:blocks.filter(b=>!b.r.personal).map(b=>[b.r.file,b.r.revision]),km:full.k,up:full.up,down:full.down,walk:stages.length,...planMetrics,
       sections:blocks.map(({i,r,view})=>names[i]+" · "+(r.personal?r.file:r.name)+" · "+view.parts.length+" d"),
       hikes:blocks.some(b=>b.i===1&&!b.r.personal)?extras.filter((_,j)=>config.extra[j]).map(r=>r.name):[]};
   }
   const dayCount=n=>n+(n===1?" dia":" dias");
+  function changedRoutes(p){
+    return !p.routeVersions || p.routeVersions.some(([f,v])=>!groups.some(g=>g.some(r=>r.file===f&&r.revision===v)));
+  }
   function describePlan(box,p){
+    if(changedRoutes(p))add(box,"small","Resumo anterior. Abre o cenário para recalcular e usa Atualizar para guardar os novos totais.");
     add(box,"small",p.sections.join("\n"),"planRoutes");
     if(p.hikes.length)add(box,"small",p.hikes.join(" · "));
     const rest=p.dates.length?"Descanso a "+p.dates.map(n=>n+5).join(", ")+" de maio":"Sem dias de descanso";
@@ -206,7 +232,7 @@
       }
       for(const item of plans){
         const row=add(tbody,"tr");
-        const b=add(add(row,"td"),"button",item.name);
+        const b=add(add(row,"td"),"button",item.name+(changedRoutes(item)?" · rever":""));
         row.onclick=()=>choose(item);
         add(row,"td",fmt(item.km,1));
         const elev=add(row,"td");
@@ -254,10 +280,6 @@
       const name=val(n,"name")||"Etapa "+(r.st.length+1);
       r.st.push({name,segments:segs.map(s=>s.points)});
       r.info.push([name,description(n)]);
-    }
-    for(const w of children(root,"wpt")){
-      const p=point(w);
-      r.wp.push({lat:p.lat,lon:p.lon,ele:p.z,name:val(w,"name")||"Waypoint",desc:description(w)});
     }
     return r;
   }
@@ -329,6 +351,7 @@
     const saved=await storeGPX("readonly",s=>s.getAll());
     for(const trail of saved)if(groups[trail.slot])groups[trail.slot].push(trail);
   }catch{}
+  if(valley)groups[0][4]=valley;
   await initPlans();
   const key="wild-traverse-preview-2";
   const config={pick:[0,0,0],extra:[false,false],via:{"0-1":1,"1-2":1,"0-2":1}};
@@ -358,14 +381,6 @@
         description:info?.slice(1,3).filter(Boolean).join("\n\n")||"",wps:[],id:r.file+"#"+i};
       return smoothView(raw,0);
     });
-    for(const entry of r.wp){
-      const w=Array.isArray(entry)?{lat:entry[0],lon:entry[1],name:entry[2]}:entry;
-      const matches=parts.map(p=>nearest(p.segments,w)),min=Math.min(...matches.map(m=>m.off));
-      parts.forEach((p,i)=>{
-        if(w.ass?.length ? w.ass.some(a=>a[0]===i) : matches[i].off<=Math.max(25,min+1))
-          p.wps.push({...w,...matches[i],desc:w.desc||"Sem descrição."});
-      });
-    }
     cache.set(r,parts);
     return parts;
   }
@@ -481,7 +496,8 @@
   function renderPaths(){
     const box=$("paths");box.replaceChildren();
     add(box,"h2","Percursos · "+fmt(routes[0].k,1)+" km");
-    add(box,"p","Cada etapa conta como um dia. Usa um track por etapa ou um único track com vários segmentos. O GPX pessoal fica neste dispositivo.");
+    add(box,"p","Cada etapa conta como um dia. Usa um track por etapa ou um único track com vários segmentos. Atualizar GPX cria uma opção só neste dispositivo. Os pontos de interesse são associados ao traçado automaticamente.");
+    if(!valley)add(box,"small","Variante pelo vale indisponível. Confere a ligação da etapa 6.");
     groups.forEach((g,i)=>{
       const label=add(box,"label",names[i]);label.htmlFor="path"+i;
       const line=add(box,"div",undefined,"line"),sel=add(line,"select");sel.id=label.htmlFor;
@@ -746,4 +762,4 @@
   if(config.smooth)$("smooth").value=config.smooth;
   $("smooth").addEventListener("change",()=>{config.smooth=$("smooth").value;schedule();save()});
   rebuild();
-})().catch(err=>{$("brief").textContent="Não foi possível carregar os percursos. Volta a abrir com ligação à Internet.";console.error(err)});
+})().catch(err=>{$("brief").textContent="Não foi possível carregar os percursos. Verifica a ligação e os ficheiros GPX. "+(err.message||"")+"";console.error(err)});
